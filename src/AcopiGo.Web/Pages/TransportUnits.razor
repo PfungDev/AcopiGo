@@ -1,0 +1,240 @@
+@page "/transport-units"
+@inject ApiService Api
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+@layout MainLayout
+
+<PageTitle>Gestionar Transporte - AcopiGO</PageTitle>
+
+<div class="table-card glass-panel">
+    <div class="table-header">
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <h2 style="font-weight: 700; font-size: 1.3rem;">Listado de Camiones / Transporte</h2>
+            <input type="text" class="search-control" placeholder="Buscar por placa o conductor..." @bind-value="_searchQuery" @bind-value:event="oninput" />
+        </div>
+        <button class="btn btn-primary" @onclick="OpenAddModal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Nuevo Transporte
+        </button>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Placa del Camión</th>
+                    <th>Nombre de Chofer</th>
+                    <th>Licencia de Conducir</th>
+                    <th>Marca y Modelo</th>
+                    <th style="text-align: right;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (_filteredUnits.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 32px;">
+                            No se encontraron unidades de transporte registradas.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var unit in _filteredUnits)
+                    {
+                        <tr>
+                            <td style="font-weight: 600; color: var(--primary);">@unit.PlateNumber</td>
+                            <td>@unit.DriverName</td>
+                            <td>@unit.DriverLicense</td>
+                            <td>@(string.IsNullOrEmpty(unit.BrandModel) ? "-" : unit.BrandModel)</td>
+                            <td style="text-align: right; display: flex; justify-content: flex-end; gap: 8px;">
+                                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;" @onclick="() => OpenEditModal(unit)">
+                                    Editar
+                                </button>
+                                <button class="btn btn-danger" style="padding: 6px 12px; font-size: 0.85rem;" @onclick="() => ConfirmDelete(unit.Id)">
+                                    Eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Dialog -->
+@if (_showModal)
+{
+    <div class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 style="font-weight: 700; font-size: 1.25rem;">@_modalTitle</h3>
+                <button class="modal-close" @onclick="CloseModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            @if (!string.IsNullOrEmpty(_modalError))
+            {
+                <div style="background-color: rgba(230, 57, 70, 0.12); border: 1px solid var(--danger); color: var(--danger); padding: 12px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 20px; text-align: center;">
+                    @_modalError
+                </div>
+            }
+
+            <EditForm Model="@_editModel" OnValidSubmit="SaveTransportUnit">
+                <DataAnnotationsValidator />
+
+                <div class="form-group">
+                    <label class="form-label">Placa del Vehículo</label>
+                    <InputText class="form-control" placeholder="Ej. ABC-123" @bind-Value="_editModel.PlateNumber" />
+                    <ValidationMessage For="@(() => _editModel.PlateNumber)" style="color: var(--danger); font-size: 0.8rem;" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Nombre del Chofer</label>
+                    <InputText class="form-control" placeholder="Ej. Carlos Mendoza" @bind-Value="_editModel.DriverName" />
+                    <ValidationMessage For="@(() => _editModel.DriverName)" style="color: var(--danger); font-size: 0.8rem;" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Licencia del Conductor</label>
+                    <InputText class="form-control" placeholder="Ej. Q41234567" @bind-Value="_editModel.DriverLicense" />
+                    <ValidationMessage For="@(() => _editModel.DriverLicense)" style="color: var(--danger); font-size: 0.8rem;" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Marca y Modelo (Opcional)</label>
+                    <InputText class="form-control" placeholder="Ej. Volvo FMX" @bind-Value="_editModel.BrandModel" />
+                    <ValidationMessage For="@(() => _editModel.BrandModel)" style="color: var(--danger); font-size: 0.8rem;" />
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="btn btn-secondary" @onclick="CloseModal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" disabled="@_isSaving">
+                        @if (_isSaving)
+                        {
+                            <span>Guardando...</span>
+                        }
+                        else
+                        {
+                            <span>Guardar</span>
+                        }
+                    </button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}
+
+@code {
+    private List<TransportUnitDto> _units = new List<TransportUnitDto>();
+    private string _searchQuery = string.Empty;
+    private bool _showModal = false;
+    private string _modalTitle = string.Empty;
+    private TransportUnitDto _editModel = new TransportUnitDto();
+    private bool _isSaving = false;
+    private string _modalError = string.Empty;
+
+    private List<TransportUnitDto> _filteredUnits => _units
+        .Where(u => string.IsNullOrEmpty(_searchQuery) 
+            || u.PlateNumber.Contains(_searchQuery, StringComparison.OrdinalIgnoreCase)
+            || u.DriverName.Contains(_searchQuery, StringComparison.OrdinalIgnoreCase))
+        .ToList();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var auth = await Api.IsAuthenticatedAsync();
+        if (!auth)
+        {
+            Navigation.NavigateTo("login");
+            return;
+        }
+
+        await LoadTransportUnits();
+    }
+
+    private async Task LoadTransportUnits()
+    {
+        _units = await Api.GetTransportUnitsAsync();
+    }
+
+    private void OpenAddModal()
+    {
+        _modalTitle = "Registrar Nuevo Transporte";
+        _editModel = new TransportUnitDto();
+        _modalError = string.Empty;
+        _showModal = true;
+    }
+
+    private void OpenEditModal(TransportUnitDto unit)
+    {
+        _modalTitle = "Editar Transporte";
+        _editModel = new TransportUnitDto
+        {
+            Id = unit.Id,
+            TenantId = unit.TenantId,
+            PlateNumber = unit.PlateNumber,
+            DriverName = unit.DriverName,
+            DriverLicense = unit.DriverLicense,
+            BrandModel = unit.BrandModel
+        };
+        _modalError = string.Empty;
+        _showModal = true;
+    }
+
+    private void CloseModal()
+    {
+        _showModal = false;
+    }
+
+    private async Task SaveTransportUnit()
+    {
+        _isSaving = true;
+        _modalError = string.Empty;
+
+        try
+        {
+            bool success;
+            if (_editModel.Id == Guid.Empty)
+            {
+                success = await Api.CreateTransportUnitAsync(_editModel);
+            }
+            else
+            {
+                success = await Api.UpdateTransportUnitAsync(_editModel.Id, _editModel);
+            }
+
+            if (success)
+            {
+                await LoadTransportUnits();
+                _showModal = false;
+            }
+            else
+            {
+                _modalError = "Ocurrió un error al guardar la unidad de transporte.";
+            }
+        }
+        catch (Exception ex)
+        {
+            _modalError = $"Error: {ex.Message}";
+        }
+        finally
+        {
+            _isSaving = false;
+        }
+    }
+
+    private async Task ConfirmDelete(Guid id)
+    {
+        bool confirmed = await JS.InvokeAsync<bool>("confirm", "¿Está seguro de que desea eliminar este camión?");
+        if (confirmed)
+        {
+            var success = await Api.DeleteTransportUnitAsync(id);
+            if (success)
+            {
+                await LoadTransportUnits();
+            }
+        }
+    }
+}

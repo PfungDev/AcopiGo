@@ -1,0 +1,186 @@
+@page "/reports"
+@inject ApiService Api
+@inject NavigationManager Navigation
+@layout MainLayout
+
+<PageTitle>Trazabilidad y Reportes - AcopiGO</PageTitle>
+
+<div class="table-card glass-panel">
+    <div class="table-header">
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <h2 style="font-weight: 700; font-size: 1.3rem;">Registro Histórico de Acopio y Trazabilidad</h2>
+            <input type="text" class="search-control" placeholder="Buscar por ticket, agricultor o producto..." @bind-value="_searchQuery" @bind-value:event="oninput" />
+        </div>
+        <button class="btn btn-secondary" @onclick="LoadTickets">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+            Refrescar
+        </button>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>N° Ticket</th>
+                    <th>Fecha y Hora</th>
+                    <th>Agricultor</th>
+                    <th>Producto</th>
+                    <th>Sacos</th>
+                    <th>Peso Neto</th>
+                    <th>Camión</th>
+                    <th>Firma Agricultor</th>
+                    <th>Notificación WA</th>
+                    <th>Guía SUNAT (GRE)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (_filteredTickets.Count == 0)
+                {
+                    <tr>
+                        <td colspan="10" style="text-align: center; color: var(--text-muted); padding: 32px;">
+                            No se encontraron registros de acopio.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var ticket in _filteredTickets)
+                    {
+                        <tr>
+                            <td style="font-weight: 600; color: var(--primary);">@ticket.TicketNumber</td>
+                            <td>@ticket.Date.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                <div>@ticket.FarmerName</div>
+                                <div style="font-size: 0.75rem; color: var(--text-muted);">Tlf: @ticket.FarmerPhone</div>
+                            </td>
+                            <td>@ticket.ProductName</td>
+                            <td>@ticket.TotalBags</td>
+                            <td style="font-weight: 600;">@ticket.NetWeight.ToString("N2") @ticket.UnitOfMeasure</td>
+                            <td>@ticket.PlateNumber</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(ticket.SignatureBase64))
+                                {
+                                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.75rem;" @onclick="() => ViewSignature(ticket.SignatureBase64, ticket.FarmerName)">
+                                        Ver Firma
+                                    </button>
+                                }
+                                else
+                                {
+                                    <span style="color: var(--text-muted); font-size: 0.8rem;">Sin firma</span>
+                                }
+                            </td>
+                            <td>
+                                @if (ticket.WhatsAppStatus == "Sent")
+                                {
+                                    <span class="badge badge-success">Enviado</span>
+                                }
+                                else if (ticket.WhatsAppStatus == "Error")
+                                {
+                                    <span class="badge badge-danger">Fallo</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-warning">Pendiente</span>
+                                }
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(ticket.SunatGreNumber))
+                                {
+                                    <div style="display: flex; flex-direction: column; gap: 2px;">
+                                        <span class="badge badge-success" style="font-size: 0.75rem;">@ticket.SunatGreNumber</span>
+                                        <span style="font-size: 0.7rem; color: var(--text-muted); text-align: center;">@ticket.SunatStatus</span>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-warning">Procesando...</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Signature Viewer Modal -->
+@if (_showSignatureModal)
+{
+    <div class="modal-overlay">
+        <div class="modal-content glass-panel" style="max-width: 450px; text-align: center;">
+            <div class="modal-header">
+                <h3 style="font-weight: 700; font-size: 1.15rem;">Firma Digital - @_selectedFarmerName</h3>
+                <button class="modal-close" @onclick="CloseSignatureModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <div style="background-color: #fff; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; min-height: 180px;">
+                @if (_selectedSignatureBase64.StartsWith("data:image/svg+xml") || _selectedSignatureBase64.Contains("<svg"))
+                {
+                    <!-- If it's inline SVG -->
+                    @((MarkupString)_selectedSignatureBase64)
+                }
+                else if (_selectedSignatureBase64.StartsWith("data:image/png;base64") || !_selectedSignatureBase64.Contains("<"))
+                {
+                    <!-- If it's pure base64 PNG or SVG base64 -->
+                    var src = _selectedSignatureBase64.Contains(",") ? _selectedSignatureBase64 : $"data:image/png;base64,{_selectedSignatureBase64}";
+                    <img src="@src" alt="Firma Agricultor" style="max-width: 100%; max-height: 140px;" />
+                }
+            </div>
+            
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 16px;">
+                Firma electrónica capturada en tablet de campo de conformidad con el pesaje.
+            </p>
+
+            <div style="display: flex; justify-content: center; margin-top: 20px;">
+                <button class="btn btn-secondary" @onclick="CloseSignatureModal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<AcopioTicketDto> _tickets = new List<AcopioTicketDto>();
+    private string _searchQuery = string.Empty;
+    private bool _showSignatureModal = false;
+    private string _selectedSignatureBase64 = string.Empty;
+    private string _selectedFarmerName = string.Empty;
+
+    private List<AcopioTicketDto> _filteredTickets => _tickets
+        .Where(t => string.IsNullOrEmpty(_searchQuery)
+            || t.TicketNumber.Contains(_searchQuery, StringComparison.OrdinalIgnoreCase)
+            || t.FarmerName.Contains(_searchQuery, StringComparison.OrdinalIgnoreCase)
+            || t.ProductName.Contains(_searchQuery, StringComparison.OrdinalIgnoreCase))
+        .ToList();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var auth = await Api.IsAuthenticatedAsync();
+        if (!auth)
+        {
+            Navigation.NavigateTo("login");
+            return;
+        }
+
+        await LoadTickets();
+    }
+
+    private async Task LoadTickets()
+    {
+        _tickets = await Api.GetTicketsAsync();
+    }
+
+    private void ViewSignature(string base64, string farmerName)
+    {
+        _selectedSignatureBase64 = base64;
+        _selectedFarmerName = farmerName;
+        _showSignatureModal = true;
+    }
+
+    private void CloseSignatureModal()
+    {
+        _showSignatureModal = false;
+    }
+}

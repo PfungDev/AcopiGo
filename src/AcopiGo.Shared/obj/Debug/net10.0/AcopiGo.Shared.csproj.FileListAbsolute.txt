@@ -1,0 +1,11 @@
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\bin\Debug\net10.0\AcopiGo.Shared.deps.json
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\bin\Debug\net10.0\AcopiGo.Shared.dll
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\bin\Debug\net10.0\AcopiGo.Shared.pdb
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\obj\Debug\net10.0\AcopiGo.Shared.GeneratedMSBuildEditorConfig.editorconfig
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\obj\Debug\net10.0\AcopiGo.Shared.AssemblyInfoInputs.cache
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\obj\Debug\net10.0\AcopiGo.Shared.AssemblyInfo.cs
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\obj\Debug\net10.0\AcopiGo.Shared.csproj.CoreCompileInputs.cache
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\obj\Debug\net10.0\AcopiGo.Shared.dll
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\obj\Debug\net10.0\refint\AcopiGo.Shared.dll
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\obj\Debug\net10.0\AcopiGo.Shared.pdb
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\obj\Debug\net10.0\ref\AcopiGo.Shared.dll

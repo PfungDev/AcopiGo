@@ -1,0 +1,15 @@
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\bin\Debug\net10.0\AcopiGo.Domain.deps.json
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\bin\Debug\net10.0\AcopiGo.Domain.dll
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\bin\Debug\net10.0\AcopiGo.Domain.pdb
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\bin\Debug\net10.0\AcopiGo.Shared.dll
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\bin\Debug\net10.0\AcopiGo.Shared.pdb
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\obj\Debug\net10.0\AcopiGo.Domain.csproj.AssemblyReference.cache
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\obj\Debug\net10.0\AcopiGo.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\obj\Debug\net10.0\AcopiGo.Domain.AssemblyInfoInputs.cache
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\obj\Debug\net10.0\AcopiGo.Domain.AssemblyInfo.cs
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\obj\Debug\net10.0\AcopiGo.Domain.csproj.CoreCompileInputs.cache
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\obj\Debug\net10.0\AcopiGo..95256E9A.Up2Date
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\obj\Debug\net10.0\AcopiGo.Domain.dll
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\obj\Debug\net10.0\refint\AcopiGo.Domain.dll
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\obj\Debug\net10.0\AcopiGo.Domain.pdb
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\obj\Debug\net10.0\ref\AcopiGo.Domain.dll

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="AcopiGo.Mobile.Views.SignaturePage"
+             Title="Firma de Conformidad"
+             BackgroundColor="#0a0f0d">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+
+        <!-- Summary Panel -->
+        <Border Grid.Row="0"
+                BackgroundColor="#111a16"
+                Stroke="#52b788"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 12"
+                Padding="15"
+                Margin="0,0,0,15">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="RESUMEN DE ACOPIO" TextColor="#52b788" FontAttributes="Bold" FontSize="11" />
+                <Label x:Name="FarmerLabel" Text="Agricultor: -" TextColor="#ffffff" FontSize="16" FontAttributes="Bold" />
+                <Grid ColumnDefinitions="*,*">
+                    <Label x:Name="BagsLabel" Grid.Column="0" Text="Sacos: 0" TextColor="#b7c4be" FontSize="14" />
+                    <Label x:Name="WeightLabel" Grid.Column="1" Text="Peso Neto: 0.00 Kg" TextColor="#52b788" FontAttributes="Bold" FontSize="15" HorizontalOptions="End" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Signature Canvas -->
+        <VerticalStackLayout Grid.Row="1" Spacing="10" VerticalOptions="CenterAndExpand">
+            <Label Text="Firma Digital del Agricultor"
+                   TextColor="#ffffff"
+                   FontAttributes="Bold"
+                   FontSize="16"
+                   HorizontalOptions="Center" />
+            
+            <Label Text="Dibuje la firma directamente en la pantalla de la tablet"
+                   TextColor="#6c7f76"
+                   FontSize="12"
+                   HorizontalOptions="Center"
+                   Margin="0,-5,0,10" />
+
+            <Border Stroke="#52b788"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 8"
+                    HeightRequest="240"
+                    BackgroundColor="#ffffff"
+                    Padding="5">
+                
+                <toolkit:DrawingView x:Name="DrawingCanvas"
+                                     LineColor="#0a0f0d"
+                                     LineWidth="4"
+                                     IsMultiLineModeEnabled="True"
+                                     BackgroundColor="#ffffff" />
+            </Border>
+
+            <Button Text="LIMPIAR FIRMA"
+                    Clicked="OnClearClicked"
+                    BackgroundColor="#111a16"
+                    TextColor="#e63946"
+                    BorderColor="#e63946"
+                    BorderWidth="1"
+                    FontAttributes="Bold"
+                    FontSize="14"
+                    HeightRequest="45"
+                    CornerRadius="8"
+                    WidthRequest="180"
+                    HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <!-- Action Buttons -->
+        <Grid Grid.Row="2" ColumnDefinitions="*, *" ColumnSpacing="15" Margin="0,15,0,10">
+            <Button Grid.Column="0"
+                    Text="REGRESAR"
+                    Clicked="OnBackClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="#ffffff"
+                    BorderColor="#6c7f76"
+                    BorderWidth="1"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    HeightRequest="55"
+                    CornerRadius="10" />
+
+            <Button Grid.Column="1"
+                    Text="GUARDAR TICKET"
+                    Clicked="OnSaveClicked"
+                    BackgroundColor="#52b788"
+                    TextColor="#0c1310"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    HeightRequest="55"
+                    CornerRadius="10" />
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

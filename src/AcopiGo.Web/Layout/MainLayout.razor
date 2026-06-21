@@ -1,0 +1,74 @@
+@inherits LayoutComponentBase
+@inject ApiService Api
+@inject NavigationManager Navigation
+
+<div class="app-container">
+    @if (_isInitialized)
+    {
+        @if (_isAuthenticated)
+        {
+            <div class="sidebar">
+                <NavMenu />
+            </div>
+
+            <div class="main-content">
+                <header class="main-header glass-panel" style="border-radius: 0; border-left: none; border-right: none; border-top: none;">
+                    <div class="page-title">AcopiGO Control</div>
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            @(string.IsNullOrEmpty(Api.FullName) ? "U" : Api.FullName.Substring(0, Math.Min(2, Api.FullName.Length)).ToUpper())
+                        </div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;">@Api.FullName</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">@Api.Role</div>
+                        </div>
+                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem; margin-left: 10px;" @onclick="HandleLogout">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                            Salir
+                        </button>
+                    </div>
+                </header>
+
+                <main class="content-body">
+                    @Body
+                </main>
+            </div>
+        }
+        else
+        {
+            <main style="width: 100%; min-height: 100vh;">
+                @Body
+            </main>
+        }
+    }
+    else
+    {
+        <div style="display: flex; align-items: center; justify-content: center; height: 100vh; width: 100vw; color: var(--primary);">
+            <div style="font-size: 1.5rem; font-weight: 600;">Inicializando AcopiGO...</div>
+        </div>
+    }
+</div>
+
+@code {
+    private bool _isInitialized = false;
+    private bool _isAuthenticated = false;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _isAuthenticated = await Api.IsAuthenticatedAsync();
+        _isInitialized = true;
+
+        var relativePath = Navigation.ToBaseRelativePath(Navigation.Uri);
+        if (!_isAuthenticated && !relativePath.StartsWith("login") && !string.IsNullOrEmpty(relativePath))
+        {
+            Navigation.NavigateTo("login");
+        }
+    }
+
+    private async Task HandleLogout()
+    {
+        await Api.LogoutAsync();
+        _isAuthenticated = false;
+        Navigation.NavigateTo("login");
+    }
+}

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcopiGo.Mobile.Views.DashboardPage"
+             Title="Panel del Supervisor"
+             BackgroundColor="#0a0f0d"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+        
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="5" Margin="0,10,0,20">
+            <Label x:Name="WelcomeLabel"
+                   Text="Hola, Supervisor"
+                   TextColor="#ffffff"
+                   FontSize="22"
+                   FontAttributes="Bold" />
+            <Label Text="Terminal Móvil de Campo"
+                   TextColor="#6c7f76"
+                   FontSize="14" />
+        </VerticalStackLayout>
+
+        <!-- Content/Action Area -->
+        <VerticalStackLayout Grid.Row="1" Spacing="20" VerticalOptions="FillAndExpand">
+            
+            <!-- Quick Stats Card -->
+            <Border BackgroundColor="#111a16"
+                    Stroke="#52b788"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20"
+                    Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="ESTADO DE CARGA LOCAL"
+                           TextColor="#6c7f76"
+                           FontAttributes="Bold"
+                           FontSize="12" />
+                    
+                    <Grid ColumnDefinitions="*,*">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label x:Name="UnsyncedLabel"
+                                   Text="0"
+                                   TextColor="#e63946"
+                                   FontSize="32"
+                                   FontAttributes="Bold" />
+                            <Label Text="Por Sincronizar"
+                                   TextColor="#b7c4be"
+                                   FontSize="12" />
+                        </VerticalStackLayout>
+                        
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label x:Name="TotalLocalLabel"
+                                   Text="0"
+                                   TextColor="#52b788"
+                                   FontSize="32"
+                                   FontAttributes="Bold" />
+                            <Label Text="Pesajes Hoy"
+                                   TextColor="#b7c4be"
+                                   FontSize="12" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Major Actions -->
+            <Button Text="NUEVO PESAJE EN CAMPO"
+                    Clicked="OnNewCollectionClicked"
+                    BackgroundColor="#52b788"
+                    TextColor="#0c1310"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HeightRequest="60"
+                    CornerRadius="10" />
+
+            <Button x:Name="SyncBtn"
+                    Text="SINCRONIZAR DATOS"
+                    Clicked="OnSyncClicked"
+                    BackgroundColor="#111a16"
+                    TextColor="#52b788"
+                    BorderColor="#52b788"
+                    BorderWidth="2"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    HeightRequest="55"
+                    CornerRadius="10" />
+
+            <!-- Sync Log Label -->
+            <Label x:Name="SyncStatusLabel"
+                   Text="Catálogos locales al día."
+                   TextColor="#b7c4be"
+                   FontSize="13"
+                   HorizontalOptions="Center" />
+
+            <!-- Local Tickets list title -->
+            <Label Text="Últimos Pesajes Registrados en la Tablet"
+                   TextColor="#ffffff"
+                   FontAttributes="Bold"
+                   FontSize="16"
+                   Margin="0,10,0,0" />
+
+            <!-- Local Tickets Collection -->
+            <CollectionView x:Name="TicketsList"
+                            HeightRequest="220"
+                            Margin="0,5,0,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="#111a16"
+                                Stroke="Transparent"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="12"
+                                Margin="0,4">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding TicketNumber}"
+                                           TextColor="#52b788"
+                                           FontAttributes="Bold"
+                                           FontSize="15" />
+                                    <Label Text="{Binding FarmerName}"
+                                           TextColor="#ffffff"
+                                           FontSize="13" />
+                                    <Label Text="{Binding ProductName}"
+                                           TextColor="#6c7f76"
+                                           FontSize="11" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center">
+                                    <Label Text="{Binding NetWeight, StringFormat='{0:N1} Kg'}"
+                                           TextColor="#ffffff"
+                                           FontAttributes="Bold"
+                                           FontSize="15"
+                                           HorizontalOptions="End" />
+                                    <Label Text="Sincronizado"
+                                           TextColor="#2ec4b6"
+                                           FontSize="11"
+                                           HorizontalOptions="End">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsSynced}" Value="True">
+                                                <Setter Property="IsVisible" Value="True" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsSynced}" Value="False">
+                                                <Setter Property="IsVisible" Value="False" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                    <Label Text="Pendiente"
+                                           TextColor="#e63946"
+                                           FontSize="11"
+                                           HorizontalOptions="End">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsSynced}" Value="True">
+                                                <Setter Property="IsVisible" Value="False" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsSynced}" Value="False">
+                                                <Setter Property="IsVisible" Value="True" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+
+        <!-- Footer / Logout -->
+        <Button Grid.Row="2"
+                Text="CERRAR SESIÓN"
+                Clicked="OnLogoutClicked"
+                BackgroundColor="Transparent"
+                TextColor="#e63946"
+                BorderColor="#e63946"
+                BorderWidth="1"
+                FontAttributes="Bold"
+                FontSize="14"
+                HeightRequest="45"
+                CornerRadius="8"
+                VerticalOptions="End"
+                Margin="0,10,0,0" />
+
+    </Grid>
+
+</ContentPage>

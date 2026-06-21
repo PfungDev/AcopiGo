@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AcopiGo.Api/AcopiGo.Api.csproj" />
+    <Project Path="src/AcopiGo.Domain/AcopiGo.Domain.csproj" />
+    <Project Path="src/AcopiGo.Infrastructure/AcopiGo.Infrastructure.csproj" />
+    <Project Path="src/AcopiGo.Mobile/AcopiGo.Mobile.csproj" />
+    <Project Path="src/AcopiGo.Shared/AcopiGo.Shared.csproj" />
+    <Project Path="src/AcopiGo.Web/AcopiGo.Web.csproj" />
+  </Folder>
+</Solution>

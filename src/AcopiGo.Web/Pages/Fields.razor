@@ -1,0 +1,245 @@
+@page "/fields"
+@inject ApiService Api
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+@layout MainLayout
+
+<PageTitle>Gestionar Campos - AcopiGO</PageTitle>
+
+<div class="table-card glass-panel">
+    <div class="table-header">
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <h2 style="font-weight: 700; font-size: 1.3rem;">Campos de Cultivo</h2>
+            <input type="text" class="search-control" placeholder="Buscar por campo o agricultor..." @bind-value="_searchQuery" @bind-value:event="oninput" />
+        </div>
+        <button class="btn btn-primary" @onclick="OpenAddModal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Nuevo Campo
+        </button>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Nombre de Campo</th>
+                    <th>Agricultor Propietario</th>
+                    <th>Coordenadas / Ubicación</th>
+                    <th style="text-align: right;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (_filteredFields.Count == 0)
+                {
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 32px;">
+                            No se encontraron campos de cultivo.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var field in _filteredFields)
+                    {
+                        <tr>
+                            <td style="font-weight: 600;">@field.Name</td>
+                            <td>@field.FarmerName</td>
+                            <td>@(string.IsNullOrEmpty(field.Location) ? "-" : field.Location)</td>
+                            <td style="text-align: right; display: flex; justify-content: flex-end; gap: 8px;">
+                                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;" @onclick="() => OpenEditModal(field)">
+                                    Editar
+                                </button>
+                                <button class="btn btn-danger" style="padding: 6px 12px; font-size: 0.85rem;" @onclick="() => ConfirmDelete(field.Id)">
+                                    Eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Dialog -->
+@if (_showModal)
+{
+    <div class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 style="font-weight: 700; font-size: 1.25rem;">@_modalTitle</h3>
+                <button class="modal-close" @onclick="CloseModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            @if (!string.IsNullOrEmpty(_modalError))
+            {
+                <div style="background-color: rgba(230, 57, 70, 0.12); border: 1px solid var(--danger); color: var(--danger); padding: 12px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 20px; text-align: center;">
+                    @_modalError
+                </div>
+            }
+
+            <EditForm Model="@_editModel" OnValidSubmit="SaveField">
+                <DataAnnotationsValidator />
+
+                <div class="form-group">
+                    <label class="form-label">Agricultor Propietario</label>
+                    <InputSelect class="form-control" @bind-Value="_editModel.FarmerId">
+                        <option value="@Guid.Empty">-- Seleccionar Agricultor --</option>
+                        @foreach (var farmer in _farmers)
+                        {
+                            <option value="@farmer.Id">@farmer.Name (@farmer.DocumentNumber)</option>
+                        }
+                    </InputSelect>
+                    <ValidationMessage For="@(() => _editModel.FarmerId)" style="color: var(--danger); font-size: 0.8rem;" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Nombre del Campo</label>
+                    <InputText class="form-control" placeholder="Ej. Lote San Juan" @bind-Value="_editModel.Name" />
+                    <ValidationMessage For="@(() => _editModel.Name)" style="color: var(--danger); font-size: 0.8rem;" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Coordenadas / Ubicación</label>
+                    <InputText class="form-control" placeholder="Ej. -6.1234, -77.5678" @bind-Value="_editModel.Location" />
+                    <ValidationMessage For="@(() => _editModel.Location)" style="color: var(--danger); font-size: 0.8rem;" />
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="btn btn-secondary" @onclick="CloseModal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" disabled="@(_isSaving || _editModel.FarmerId == Guid.Empty)">
+                        @if (_isSaving)
+                        {
+                            <span>Guardando...</span>
+                        }
+                        else
+                        {
+                            <span>Guardar</span>
+                        }
+                    </button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}
+
+@code {
+    private List<FieldDto> _fields = new List<FieldDto>();
+    private List<FarmerDto> _farmers = new List<FarmerDto>();
+    private string _searchQuery = string.Empty;
+    private bool _showModal = false;
+    private string _modalTitle = string.Empty;
+    private FieldDto _editModel = new FieldDto();
+    private bool _isSaving = false;
+    private string _modalError = string.Empty;
+
+    private List<FieldDto> _filteredFields => _fields
+        .Where(f => string.IsNullOrEmpty(_searchQuery) 
+            || f.Name.Contains(_searchQuery, StringComparison.OrdinalIgnoreCase) 
+            || f.FarmerName.Contains(_searchQuery, StringComparison.OrdinalIgnoreCase))
+        .ToList();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var auth = await Api.IsAuthenticatedAsync();
+        if (!auth)
+        {
+            Navigation.NavigateTo("login");
+            return;
+        }
+
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        _fields = await Api.GetFieldsAsync();
+        _farmers = await Api.GetFarmersAsync();
+    }
+
+    private void OpenAddModal()
+    {
+        _modalTitle = "Registrar Nuevo Campo";
+        _editModel = new FieldDto();
+        _modalError = string.Empty;
+        _showModal = true;
+    }
+
+    private void OpenEditModal(FieldDto field)
+    {
+        _modalTitle = "Editar Campo";
+        _editModel = new FieldDto
+        {
+            Id = field.Id,
+            TenantId = field.TenantId,
+            FarmerId = field.FarmerId,
+            Name = field.Name,
+            Location = field.Location
+        };
+        _modalError = string.Empty;
+        _showModal = true;
+    }
+
+    private void CloseModal()
+    {
+        _showModal = false;
+    }
+
+    private async Task SaveField()
+    {
+        if (_editModel.FarmerId == Guid.Empty)
+        {
+            _modalError = "Debe seleccionar un agricultor.";
+            return;
+        }
+
+        _isSaving = true;
+        _modalError = string.Empty;
+
+        try
+        {
+            bool success;
+            if (_editModel.Id == Guid.Empty)
+            {
+                success = await Api.CreateFieldAsync(_editModel);
+            }
+            else
+            {
+                success = await Api.UpdateFieldAsync(_editModel.Id, _editModel);
+            }
+
+            if (success)
+            {
+                await LoadData();
+                _showModal = false;
+            }
+            else
+            {
+                _modalError = "Ocurrió un error al guardar los datos del campo.";
+            }
+        }
+        catch (Exception ex)
+        {
+            _modalError = $"Error: {ex.Message}";
+        }
+        finally
+        {
+            _isSaving = false;
+        }
+    }
+
+    private async Task ConfirmDelete(Guid id)
+    {
+        bool confirmed = await JS.InvokeAsync<bool>("confirm", "¿Está seguro de que desea eliminar este campo?");
+        if (confirmed)
+        {
+            var success = await Api.DeleteFieldAsync(id);
+            if (success)
+            {
+                await LoadData();
+            }
+        }
+    }
+}

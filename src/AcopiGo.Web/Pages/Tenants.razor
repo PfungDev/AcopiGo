@@ -1,0 +1,255 @@
+@page "/tenants"
+@inject ApiService Api
+@inject HttpClient Http
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+@layout MainLayout
+
+<PageTitle>Administrar Tenants SaaS - AcopiGO</PageTitle>
+
+<div class="table-card glass-panel">
+    <div class="table-header">
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <h2 style="font-weight: 700; font-size: 1.3rem;">Clientes Corporativos (Tenants)</h2>
+            <input type="text" class="search-control" placeholder="Buscar por empresa o RUC..." @bind-value="_searchQuery" @bind-value:event="oninput" />
+        </div>
+        <button class="btn btn-primary" @onclick="OpenAddModal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Registrar Empresa Clienta
+        </button>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>RUC</th>
+                    <th>Razón Social / Empresa</th>
+                    <th>Estado Suscripción</th>
+                    <th>Fecha de Alta</th>
+                    <th style="text-align: right;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (_filteredTenants.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 32px;">
+                            No se encontraron tenants registrados.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var tenant in _filteredTenants)
+                    {
+                        <tr>
+                            <td style="font-weight: 600;">@tenant.Ruc</td>
+                            <td style="font-weight: 600; color: var(--primary);">@tenant.Name</td>
+                            <td>
+                                @if (tenant.SubscriptionStatus == "Active")
+                                {
+                                    <span class="badge badge-success">Activa</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-danger">Suspendida</span>
+                                }
+                            </td>
+                            <td>@tenant.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td style="text-align: right;">
+                                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;" @onclick="() => ToggleSubscription(tenant.Id)">
+                                    Cambiar Suscripción
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add Tenant Modal -->
+@if (_showModal)
+{
+    <div class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 style="font-weight: 700; font-size: 1.25rem;">Registrar Nueva Empresa (Tenant)</h3>
+                <button class="modal-close" @onclick="CloseModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            @if (!string.IsNullOrEmpty(_modalError))
+            {
+                <div style="background-color: rgba(230, 57, 70, 0.12); border: 1px solid var(--danger); color: var(--danger); padding: 12px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 20px; text-align: center;">
+                    @_modalError
+                </div>
+            }
+
+            <EditForm Model="@_registerModel" OnValidSubmit="SaveTenant">
+                <DataAnnotationsValidator />
+
+                <h4 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 12px; color: var(--primary);">Datos de la Empresa</h4>
+                
+                <div class="form-group">
+                    <label class="form-label">Razón Social (Nombre)</label>
+                    <InputText class="form-control" placeholder="Ej. Cooperativa Agraria Sol del Norte" @bind-Value="_registerModel.TenantName" />
+                    <ValidationMessage For="@(() => _registerModel.TenantName)" style="color: var(--danger); font-size: 0.8rem;" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">RUC (11 dígitos)</label>
+                    <InputText class="form-control" placeholder="Ej. 20123456789" @bind-Value="_registerModel.Ruc" />
+                    <ValidationMessage For="@(() => _registerModel.Ruc)" style="color: var(--danger); font-size: 0.8rem;" />
+                </div>
+
+                <hr style="border-color: var(--border-color); margin: 24px 0 16px 0;" />
+                <h4 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 12px; color: var(--primary);">Datos del Administrador</h4>
+
+                <div class="form-group">
+                    <label class="form-label">Nombre Completo del Administrador</label>
+                    <InputText class="form-control" placeholder="Ej. Pedro Pérez" @bind-Value="_registerModel.AdminFullName" />
+                    <ValidationMessage For="@(() => _registerModel.AdminFullName)" style="color: var(--danger); font-size: 0.8rem;" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Correo Electrónico (Admin)</label>
+                    <InputText class="form-control" placeholder="Ej. admin@solnorte.com" @bind-Value="_registerModel.AdminEmail" />
+                    <ValidationMessage For="@(() => _registerModel.AdminEmail)" style="color: var(--danger); font-size: 0.8rem;" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Contraseña</label>
+                    <InputText type="password" class="form-control" placeholder="••••••••" @bind-Value="_registerModel.AdminPassword" />
+                    <ValidationMessage For="@(() => _registerModel.AdminPassword)" style="color: var(--danger); font-size: 0.8rem;" />
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 28px;">
+                    <button type="button" class="btn btn-secondary" @onclick="CloseModal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" disabled="@_isSaving">
+                        @if (_isSaving)
+                        {
+                            <span>Guardando...</span>
+                        }
+                        else
+                        {
+                            <span>Registrar</span>
+                        }
+                    </button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}
+
+@code {
+    private List<TenantDto> _tenants = new List<TenantDto>();
+    private string _searchQuery = string.Empty;
+    private bool _showModal = false;
+    private RegisterTenantRequest _registerModel = new RegisterTenantRequest();
+    private bool _isSaving = false;
+    private string _modalError = string.Empty;
+
+    private List<TenantDto> _filteredTenants => _tenants
+        .Where(t => string.IsNullOrEmpty(_searchQuery)
+            || t.Name.Contains(_searchQuery, StringComparison.OrdinalIgnoreCase)
+            || t.Ruc.Contains(_searchQuery, StringComparison.OrdinalIgnoreCase))
+        .ToList();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var auth = await Api.IsAuthenticatedAsync();
+        if (!auth || Api.Role != "SuperAdmin")
+        {
+            Navigation.NavigateTo("login");
+            return;
+        }
+
+        await LoadTenants();
+    }
+
+    private async Task LoadTenants()
+    {
+        try
+        {
+            var res = await Http.GetFromJsonAsync<List<TenantDto>>("api/tenant");
+            _tenants = res ?? new List<TenantDto>();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al cargar tenants: {ex.Message}");
+        }
+    }
+
+    private void OpenAddModal()
+    {
+        _registerModel = new RegisterTenantRequest();
+        _modalError = string.Empty;
+        _showModal = true;
+    }
+
+    private void CloseModal()
+    {
+        _showModal = false;
+    }
+
+    private async Task SaveTenant()
+    {
+        _isSaving = true;
+        _modalError = string.Empty;
+
+        try
+        {
+            var res = await Http.PostAsJsonAsync("api/auth/register-tenant", _registerModel);
+            if (res.IsSuccessStatusCode)
+            {
+                var result = await res.Content.ReadFromJsonAsync<RegisterTenantResponse>();
+                if (result != null && result.Success)
+                {
+                    await LoadTenants();
+                    _showModal = false;
+                }
+                else
+                {
+                    _modalError = result?.ErrorMessage ?? "Error al registrar tenant.";
+                }
+            }
+            else
+            {
+                var err = await res.Content.ReadFromJsonAsync<RegisterTenantResponse>();
+                _modalError = err?.ErrorMessage ?? "Fallo en la llamada a la API.";
+            }
+        }
+        catch (Exception ex)
+        {
+            _modalError = $"Error: {ex.Message}";
+        }
+        finally
+        {
+            _isSaving = false;
+        }
+    }
+
+    private async Task ToggleSubscription(Guid id)
+    {
+        try
+        {
+            var res = await Http.PostAsync($"api/tenant/{id}/toggle-subscription", null);
+            if (res.IsSuccessStatusCode)
+            {
+                await LoadTenants();
+            }
+            else
+            {
+                await JS.InvokeVoidAsync("alert", "Error al cambiar el estado de la suscripción.");
+            }
+        }
+        catch (Exception ex)
+        {
+            await JS.InvokeVoidAsync("alert", $"Error: {ex.Message}");
+        }
+    }
+}

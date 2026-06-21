@@ -1,0 +1,10 @@
+<api type="debug" assembly-name="AcopiGo.Mobile" mvid="3c45cb442fa94e9bb98a3ce33d35be01">
+  <java-to-managed>
+    <entry java-name="crc6417d9c326bcaf666b/MainActivity" managed-name="AcopiGo.Mobile.MainActivity, AcopiGo.Mobile" managed-type-token-id="33554450" />
+    <entry java-name="crc6417d9c326bcaf666b/MainApplication" managed-name="AcopiGo.Mobile.MainApplication, AcopiGo.Mobile" managed-type-token-id="33554451" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc6417d9c326bcaf666b/MainActivity" managed-name="AcopiGo.Mobile.MainActivity, AcopiGo.Mobile" managed-type-token-id="33554450" />
+    <entry java-name="crc6417d9c326bcaf666b/MainApplication" managed-name="AcopiGo.Mobile.MainApplication, AcopiGo.Mobile" managed-type-token-id="33554451" />
+  </managed-to-java>
+</api>

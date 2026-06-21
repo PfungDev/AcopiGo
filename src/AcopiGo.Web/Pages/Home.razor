@@ -1,0 +1,232 @@
+@page "/"
+@inject ApiService Api
+@inject NavigationManager Navigation
+@layout MainLayout
+
+<PageTitle>Dashboard - AcopiGO</PageTitle>
+
+@if (!_isLoaded)
+{
+    <div style="display: flex; align-items: center; justify-content: center; height: 50vh; color: var(--primary);">
+        <div style="font-size: 1.2rem; font-weight: 500;">Cargando panel operacional...</div>
+    </div>
+}
+else
+{
+    <div>
+        <!-- Welcome Message -->
+        <div style="margin-bottom: 32px;">
+            <h1 style="font-weight: 800; font-size: 2rem; margin-bottom: 4px;">¡Hola, @Api.FullName!</h1>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Aquí tienes el estado operativo de acopio en campo de hoy.</p>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="kpi-grid">
+            <div class="kpi-card glass-panel">
+                <div class="kpi-title">Total Acopiado</div>
+                <div class="kpi-value">@_totalKg.ToString("N0") <span style="font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);">Kg</span></div>
+                <div class="kpi-sub">@_totalBags sacos registrados</div>
+            </div>
+
+            <div class="kpi-card glass-panel" style="--primary: var(--info);">
+                <div class="kpi-title">Camiones Activos</div>
+                <div class="kpi-value">@_activeTrucks</div>
+                <div class="kpi-sub">Unidades de transporte en ruta</div>
+            </div>
+
+            <div class="kpi-card glass-panel" style="--primary: var(--warning);">
+                <div class="kpi-title">Liquidaciones Pendientes</div>
+                <div class="kpi-value">@_pendingLiquidations</div>
+                <div class="kpi-sub">Guias de remisión emitidas</div>
+            </div>
+
+            <div class="kpi-card glass-panel" style="--primary: var(--success);">
+                <div class="kpi-title">Total Transacciones</div>
+                <div class="kpi-value">@_totalTickets</div>
+                <div class="kpi-sub">Tickets sincronizados desde campo</div>
+            </div>
+        </div>
+
+        <!-- Charts Grid (CSS Based) -->
+        <div class="charts-grid">
+            <!-- Product Breakdown -->
+            <div class="chart-card glass-panel">
+                <h3 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 24px;">Volumen por Tipo de Producto</h3>
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    @if (_productStats.Count == 0)
+                    {
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">No hay datos registrados aún.</p>
+                    }
+                    else
+                    {
+                        @foreach (var stat in _productStats)
+                        {
+                            var pct = _totalKg > 0 ? (int)(stat.Value / _totalKg * 100) : 0;
+                            <div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 500; margin-bottom: 8px;">
+                                    <span>@stat.Key</span>
+                                    <span>@stat.Value.ToString("N0") Kg (@pct%)</span>
+                                </div>
+                                <div style="height: 12px; background-color: rgba(255,255,255,0.05); border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
+                                    <div style="height: 100%; width: @(pct)%; background: linear-gradient(90deg, #1b4332, var(--primary)); border-radius: 6px; box-shadow: 0 0 10px var(--primary-glow);"></div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+
+            <!-- Distribution by Farmer -->
+            <div class="chart-card glass-panel">
+                <h3 style="font-weight: 700; font-size: 1.1rem; margin-bottom: 24px;">Top Proveedores (Entregas Recientes)</h3>
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    @if (_recentTickets.Count == 0)
+                    {
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">No hay transacciones recientes.</p>
+                    }
+                    else
+                    {
+                        var topFarmers = _recentTickets
+                            .GroupBy(t => t.FarmerName)
+                            .Select(g => new { Name = g.Key, Weight = g.Sum(x => x.NetWeight) })
+                            .OrderByDescending(x => x.Weight)
+                            .Take(4);
+
+                        var maxWeight = topFarmers.Any() ? topFarmers.Max(x => x.Weight) : 1;
+
+                        @foreach (var farmer in topFarmers)
+                        {
+                            var widthPct = (int)(farmer.Weight / maxWeight * 100);
+                            <div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 500; margin-bottom: 6px;">
+                                    <span>@farmer.Name</span>
+                                    <span>@farmer.Weight.ToString("N0") Kg</span>
+                                </div>
+                                <div style="height: 8px; background-color: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden;">
+                                    <div style="height: 100%; width: @(widthPct)%; background: linear-gradient(90deg, #00b4d8, var(--info)); border-radius: 4px;"></div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity Table -->
+        <div class="table-card glass-panel">
+            <div class="table-header">
+                <h3 style="font-weight: 700; font-size: 1.1rem;">Últimos Acopios Registrados</h3>
+                <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;" @onclick='() => Navigation.NavigateTo("reports")'>
+                    Ver Trazabilidad Completa
+                </button>
+            </div>
+            
+            <div style="overflow-x: auto;">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>N° Ticket</th>
+                            <th>Fecha</th>
+                            <th>Agricultor</th>
+                            <th>Producto</th>
+                            <th>Sacos</th>
+                            <th>Peso Neto</th>
+                            <th>Transporte</th>
+                            <th>SUNAT (GRE)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (_recentTickets.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="8" style="text-align: center; color: var(--text-muted); padding: 32px;">
+                                    No hay registros de acopio en este tenant.
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var ticket in _recentTickets.Take(5))
+                            {
+                                <tr>
+                                    <td style="font-weight: 600; color: var(--primary);">@ticket.TicketNumber</td>
+                                    <td>@ticket.Date.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>@ticket.FarmerName</td>
+                                    <td>@ticket.ProductName</td>
+                                    <td>@ticket.TotalBags</td>
+                                    <td style="font-weight: 600;">@ticket.NetWeight.ToString("N2") Kg</td>
+                                    <td>@ticket.PlateNumber</td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(ticket.SunatGreNumber))
+                                        {
+                                            <span class="badge badge-success">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                                @ticket.SunatGreNumber
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-warning">Pendiente</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private bool _isLoaded = false;
+    private decimal _totalKg = 0;
+    private int _totalBags = 0;
+    private int _totalTickets = 0;
+    private int _pendingLiquidations = 0;
+    private int _activeTrucks = 0;
+    private List<AcopioTicketDto> _recentTickets = new List<AcopioTicketDto>();
+    private Dictionary<string, decimal> _productStats = new Dictionary<string, decimal>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var auth = await Api.IsAuthenticatedAsync();
+        if (!auth)
+        {
+            Navigation.NavigateTo("login");
+            return;
+        }
+
+        if (Api.Role == "SuperAdmin")
+        {
+            Navigation.NavigateTo("tenants");
+            return;
+        }
+
+        await LoadDashboardData();
+        _isLoaded = true;
+    }
+
+    private async Task LoadDashboardData()
+    {
+        try
+        {
+            _recentTickets = await Api.GetTicketsAsync();
+
+            _totalKg = _recentTickets.Sum(t => t.NetWeight);
+            _totalBags = _recentTickets.Sum(t => t.TotalBags);
+            _totalTickets = _recentTickets.Count;
+            _pendingLiquidations = _recentTickets.Count(t => !string.IsNullOrEmpty(t.SunatGreNumber));
+            _activeTrucks = _recentTickets.Select(t => t.TransportUnitId).Distinct().Count();
+
+            _productStats = _recentTickets
+                .GroupBy(t => t.ProductName)
+                .ToDictionary(g => g.Key, g => g.Sum(t => t.NetWeight));
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al cargar dashboard: {ex.Message}");
+        }
+    }
+}

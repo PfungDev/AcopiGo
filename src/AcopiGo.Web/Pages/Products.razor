@@ -1,0 +1,234 @@
+@page "/products"
+@inject ApiService Api
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+@layout MainLayout
+
+<PageTitle>Gestionar Productos - AcopiGO</PageTitle>
+
+<div class="table-card glass-panel">
+    <div class="table-header">
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <h2 style="font-weight: 700; font-size: 1.3rem;">Listado de Productos</h2>
+            <input type="text" class="search-control" placeholder="Buscar por producto..." @bind-value="_searchQuery" @bind-value:event="oninput" />
+        </div>
+        <button class="btn btn-primary" @onclick="OpenAddModal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Nuevo Producto
+        </button>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Nombre de Producto</th>
+                    <th>Unidad de Medida</th>
+                    <th>Precio Base (Kg/Unidad)</th>
+                    <th style="text-align: right;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (_filteredProducts.Count == 0)
+                {
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 32px;">
+                            No se encontraron productos.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var product in _filteredProducts)
+                    {
+                        <tr>
+                            <td style="font-weight: 600;">@product.Name</td>
+                            <td><span class="badge badge-info">@product.UnitOfMeasure</span></td>
+                            <td style="font-weight: 600;">S/ @product.BasePricePerKg.ToString("N2")</td>
+                            <td style="text-align: right; display: flex; justify-content: flex-end; gap: 8px;">
+                                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;" @onclick="() => OpenEditModal(product)">
+                                    Editar
+                                </button>
+                                <button class="btn btn-danger" style="padding: 6px 12px; font-size: 0.85rem;" @onclick="() => ConfirmDelete(product.Id)">
+                                    Eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Dialog -->
+@if (_showModal)
+{
+    <div class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 style="font-weight: 700; font-size: 1.25rem;">@_modalTitle</h3>
+                <button class="modal-close" @onclick="CloseModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            @if (!string.IsNullOrEmpty(_modalError))
+            {
+                <div style="background-color: rgba(230, 57, 70, 0.12); border: 1px solid var(--danger); color: var(--danger); padding: 12px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 20px; text-align: center;">
+                    @_modalError
+                </div>
+            }
+
+            <EditForm Model="@_editModel" OnValidSubmit="SaveProduct">
+                <DataAnnotationsValidator />
+
+                <div class="form-group">
+                    <label class="form-label">Nombre del Producto</label>
+                    <InputText class="form-control" placeholder="Ej. Café Pergamino Especial" @bind-Value="_editModel.Name" />
+                    <ValidationMessage For="@(() => _editModel.Name)" style="color: var(--danger); font-size: 0.8rem;" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Unidad de Medida</label>
+                    <InputSelect class="form-control" @bind-Value="_editModel.UnitOfMeasure">
+                        <option value="Kg">Kg</option>
+                        <option value="Saco">Saco</option>
+                        <option value="Tonelada">Tonelada</option>
+                    </InputSelect>
+                    <ValidationMessage For="@(() => _editModel.UnitOfMeasure)" style="color: var(--danger); font-size: 0.8rem;" />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Precio Base por Kg / Unidad (S/)</label>
+                    <InputNumber class="form-control" step="0.01" @bind-Value="_editModel.BasePricePerKg" />
+                    <ValidationMessage For="@(() => _editModel.BasePricePerKg)" style="color: var(--danger); font-size: 0.8rem;" />
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="btn btn-secondary" @onclick="CloseModal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" disabled="@_isSaving">
+                        @if (_isSaving)
+                        {
+                            <span>Guardando...</span>
+                        }
+                        else
+                        {
+                            <span>Guardar</span>
+                        }
+                    </button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}
+
+@code {
+    private List<ProductDto> _products = new List<ProductDto>();
+    private string _searchQuery = string.Empty;
+    private bool _showModal = false;
+    private string _modalTitle = string.Empty;
+    private ProductDto _editModel = new ProductDto();
+    private bool _isSaving = false;
+    private string _modalError = string.Empty;
+
+    private List<ProductDto> _filteredProducts => _products
+        .Where(p => string.IsNullOrEmpty(_searchQuery) 
+            || p.Name.Contains(_searchQuery, StringComparison.OrdinalIgnoreCase))
+        .ToList();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var auth = await Api.IsAuthenticatedAsync();
+        if (!auth)
+        {
+            Navigation.NavigateTo("login");
+            return;
+        }
+
+        await LoadProducts();
+    }
+
+    private async Task LoadProducts()
+    {
+        _products = await Api.GetProductsAsync();
+    }
+
+    private void OpenAddModal()
+    {
+        _modalTitle = "Registrar Nuevo Producto";
+        _editModel = new ProductDto { UnitOfMeasure = "Kg", BasePricePerKg = 0.00m };
+        _modalError = string.Empty;
+        _showModal = true;
+    }
+
+    private void OpenEditModal(ProductDto product)
+    {
+        _modalTitle = "Editar Producto";
+        _editModel = new ProductDto
+        {
+            Id = product.Id,
+            TenantId = product.TenantId,
+            Name = product.Name,
+            UnitOfMeasure = product.UnitOfMeasure,
+            BasePricePerKg = product.BasePricePerKg
+        };
+        _modalError = string.Empty;
+        _showModal = true;
+    }
+
+    private void CloseModal()
+    {
+        _showModal = false;
+    }
+
+    private async Task SaveProduct()
+    {
+        _isSaving = true;
+        _modalError = string.Empty;
+
+        try
+        {
+            bool success;
+            if (_editModel.Id == Guid.Empty)
+            {
+                success = await Api.CreateProductAsync(_editModel);
+            }
+            else
+            {
+                success = await Api.UpdateProductAsync(_editModel.Id, _editModel);
+            }
+
+            if (success)
+            {
+                await LoadProducts();
+                _showModal = false;
+            }
+            else
+            {
+                _modalError = "Ocurrió un error al guardar los datos del producto.";
+            }
+        }
+        catch (Exception ex)
+        {
+            _modalError = $"Error: {ex.Message}";
+        }
+        finally
+        {
+            _isSaving = false;
+        }
+    }
+
+    private async Task ConfirmDelete(Guid id)
+    {
+        bool confirmed = await JS.InvokeAsync<bool>("confirm", "¿Está seguro de que desea eliminar este producto?");
+        if (confirmed)
+        {
+            var success = await Api.DeleteProductAsync(id);
+            if (success)
+            {
+                await LoadProducts();
+            }
+        }
+    }
+}

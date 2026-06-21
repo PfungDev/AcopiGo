@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AcopiGo.Mobile.Views.CollectionPage"
+             Title="Registro de Pesaje"
+             BackgroundColor="#0a0f0d">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+            
+            <Label Text="Formulario de Pesaje en Campo"
+                   TextColor="#ffffff"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   Margin="0,0,0,10" />
+
+            <!-- Farmer Selection -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Agricultor" TextColor="#52b788" FontAttributes="Bold" />
+                <Picker x:Name="FarmerPicker"
+                        Title="Seleccione el Agricultor"
+                        SelectedIndexChanged="OnFarmerSelected"
+                        TextColor="#ffffff"
+                        TitleColor="#6c7f76"
+                        BackgroundColor="#111a16"
+                        HeightRequest="50" />
+            </VerticalStackLayout>
+
+            <!-- Field Selection -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Campo / Lote" TextColor="#52b788" FontAttributes="Bold" />
+                <Picker x:Name="FieldPicker"
+                        Title="Seleccione el Campo"
+                        TextColor="#ffffff"
+                        TitleColor="#6c7f76"
+                        BackgroundColor="#111a16"
+                        HeightRequest="50" />
+            </VerticalStackLayout>
+
+            <!-- Product Selection -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Producto" TextColor="#52b788" FontAttributes="Bold" />
+                <Picker x:Name="ProductPicker"
+                        Title="Seleccione el Producto"
+                        TextColor="#ffffff"
+                        TitleColor="#6c7f76"
+                        BackgroundColor="#111a16"
+                        HeightRequest="50" />
+            </VerticalStackLayout>
+
+            <!-- Transport Unit -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Camión de Transporte" TextColor="#52b788" FontAttributes="Bold" />
+                <Picker x:Name="TransportPicker"
+                        Title="Seleccione el Vehículo"
+                        TextColor="#ffffff"
+                        TitleColor="#6c7f76"
+                        BackgroundColor="#111a16"
+                        HeightRequest="50" />
+            </VerticalStackLayout>
+
+            <!-- Tare Per Bag Entry -->
+            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="15" Margin="0,5,0,0">
+                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                    <Label Text="Tara por Saco (Kg)" TextColor="#52b788" FontAttributes="Bold" />
+                    <Entry x:Name="TareEntry"
+                           Text="0.5"
+                           Keyboard="Numeric"
+                           TextChanged="OnTareChanged"
+                           TextColor="#ffffff"
+                           BackgroundColor="#111a16"
+                           HeightRequest="50" />
+                </VerticalStackLayout>
+                
+                <VerticalStackLayout Grid.Column="1" Spacing="5" WidthRequest="150">
+                    <Label Text="N° de Saco Actual" TextColor="#52b788" FontAttributes="Bold" />
+                    <Label x:Name="NextBagLabel"
+                           Text="Saco N° 1"
+                           TextColor="#ffffff"
+                           FontAttributes="Bold"
+                           FontSize="18"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           HeightRequest="50" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Bag weight entry -->
+            <Border BackgroundColor="#111a16"
+                    Stroke="#52b788"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 8"
+                    Padding="15"
+                    Margin="0,10,0,10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="PESAR SACO (INGRESAR KG)"
+                           TextColor="#52b788"
+                           FontAttributes="Bold"
+                           FontSize="12" />
+                    
+                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                        <Entry x:Name="WeightEntry"
+                               Placeholder="Ej. 52.3"
+                               Keyboard="Numeric"
+                               TextColor="#ffffff"
+                               PlaceholderColor="#6c7f76"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               HeightRequest="60"
+                               Grid.Column="0" />
+                        
+                        <Button Text="AÑADIR"
+                                Clicked="OnAddBagClicked"
+                                BackgroundColor="#52b788"
+                                TextColor="#0c1310"
+                                FontAttributes="Bold"
+                                FontSize="16"
+                                WidthRequest="120"
+                                HeightRequest="60"
+                                Grid.Column="1" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Added Bags List -->
+            <Label Text="Detalle de Sacos Pesados" TextColor="#ffffff" FontAttributes="Bold" FontSize="15" />
+            <CollectionView x:Name="BagsList"
+                            HeightRequest="150"
+                            BackgroundColor="#111a16">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="Auto, *, Auto" Padding="10,5" ColumnSpacing="15">
+                            <Label Grid.Column="0"
+                                   Text="{Binding BagNumber, StringFormat='Saco {0}'}"
+                                   TextColor="#b7c4be"
+                                   VerticalOptions="Center" />
+                            <Label Grid.Column="1"
+                                   Text="{Binding Weight, StringFormat='{0:N2} Kg'}"
+                                   TextColor="#ffffff"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center" />
+                            <Button Grid.Column="2"
+                                    Text="Eliminar"
+                                    Clicked="OnDeleteBagClicked"
+                                    CommandParameter="{Binding}"
+                                    BackgroundColor="#e63946"
+                                    TextColor="#ffffff"
+                                    HeightRequest="30"
+                                    Padding="10,0"
+                                    FontSize="11" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Summary Totals Card -->
+            <Border BackgroundColor="#121e18"
+                    Stroke="#52b788"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="20"
+                    Margin="0,10,0,10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="RESUMEN TOTAL"
+                           TextColor="#52b788"
+                           FontAttributes="Bold"
+                           FontSize="12" />
+                    
+                    <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,*">
+                        <Label Grid.Row="0" Grid.Column="0" Text="Sacos Totales:" TextColor="#b7c4be" FontSize="14" />
+                        <Label x:Name="TotalBagsLabel" Grid.Row="0" Grid.Column="1" Text="0" TextColor="#ffffff" FontAttributes="Bold" FontSize="14" HorizontalOptions="End" />
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="Peso Bruto:" TextColor="#b7c4be" FontSize="14" />
+                        <Label x:Name="GrossWeightLabel" Grid.Row="1" Grid.Column="1" Text="0.00 Kg" TextColor="#ffffff" FontAttributes="Bold" FontSize="14" HorizontalOptions="End" />
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="Tara Total:" TextColor="#b7c4be" FontSize="14" />
+                        <Label x:Name="TotalTareLabel" Grid.Row="2" Grid.Column="1" Text="0.00 Kg" TextColor="#e63946" FontAttributes="Bold" FontSize="14" HorizontalOptions="End" />
+                    </Grid>
+                    
+                    <BoxView HeightRequest="1" Color="#52b788" Margin="0,5" />
+                    
+                    <Grid ColumnDefinitions="*,*">
+                        <Label Text="PESO NETO:" TextColor="#52b788" FontAttributes="Bold" FontSize="18" VerticalOptions="Center" />
+                        <Label x:Name="NetWeightLabel" Text="0.00 Kg" TextColor="#52b788" FontAttributes="Bold" FontSize="24" HorizontalOptions="End" VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Continue to Signature -->
+            <Button Text="CAPTURAR FIRMA Y GUARDAR"
+                    Clicked="OnContinueToSignatureClicked"
+                    BackgroundColor="#52b788"
+                    TextColor="#0c1310"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    HeightRequest="60"
+                    CornerRadius="10"
+                    Margin="0,10,0,30" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
