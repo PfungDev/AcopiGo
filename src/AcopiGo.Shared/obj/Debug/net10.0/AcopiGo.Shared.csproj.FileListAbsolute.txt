@@ -9,3 +9,4 @@ D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\obj\Debug\net10.0\AcopiGo.Shar
 D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\obj\Debug\net10.0\refint\AcopiGo.Shared.dll
 D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\obj\Debug\net10.0\AcopiGo.Shared.pdb
 D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\obj\Debug\net10.0\ref\AcopiGo.Shared.dll
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Shared\obj\Debug\net10.0\AcopiGo.Shared.sourcelink.json

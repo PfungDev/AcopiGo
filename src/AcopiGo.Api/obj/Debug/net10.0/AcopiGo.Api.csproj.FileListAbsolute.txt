@@ -167,3 +167,4 @@ D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Api\obj\Debug\net10.0\refint\AcopiGo.
 D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Api\obj\Debug\net10.0\AcopiGo.Api.pdb
 D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Api\obj\Debug\net10.0\AcopiGo.Api.genruntimeconfig.cache
 D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Api\obj\Debug\net10.0\ref\AcopiGo.Api.dll
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Api\obj\Debug\net10.0\AcopiGo.Api.sourcelink.json

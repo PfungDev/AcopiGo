@@ -333,3 +333,4 @@ D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Mobile\obj\Debug\net10.0-ios\iossimul
 D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Mobile\obj\Debug\net10.0-ios\iossimulator-x64\AcopiGo.Mobile.pdb
 D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Mobile\obj\Debug\net10.0-ios\iossimulator-x64\AcopiGo.Mobile.genruntimeconfig.cache
 D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Mobile\obj\Debug\net10.0-ios\iossimulator-x64\ref\AcopiGo.Mobile.dll
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Mobile\obj\Debug\net10.0-ios\iossimulator-x64\AcopiGo.Mobile.sourcelink.json

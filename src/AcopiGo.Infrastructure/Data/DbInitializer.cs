@@ -150,7 +150,7 @@ namespace AcopiGo.Infrastructure.Data
                 // Seed Products
                 var product1 = new Product
                 {
-                    Id = Guid.Parse("p1p1p1p1-p1p1-p1p1-p1p1-p1p1p1p1p1p1"),
+                    Id = Guid.Parse("e1e1e1e1-e1e1-e1e1-e1e1-e1e1e1e1e1e1"),
                     TenantId = defaultTenant.Id,
                     Name = "Café Pergamino Especial",
                     UnitOfMeasure = "Kg",
@@ -158,7 +158,7 @@ namespace AcopiGo.Infrastructure.Data
                 };
                 var product2 = new Product
                 {
-                    Id = Guid.Parse("p2p2p2p2-p2p2-p2p2-p2p2-p2p2p2p2p2p2"),
+                    Id = Guid.Parse("e2e2e2e2-e2e2-e2e2-e2e2-e2e2e2e2e2e2"),
                     TenantId = defaultTenant.Id,
                     Name = "Cacao Orgánico Premium",
                     UnitOfMeasure = "Kg",
@@ -169,7 +169,7 @@ namespace AcopiGo.Infrastructure.Data
                 // Seed Transport Units
                 var truck1 = new TransportUnit
                 {
-                    Id = Guid.Parse("t1t1t1t1-t1t1-t1t1-t1t1-t1t1t1t1t1t1"),
+                    Id = Guid.Parse("f1f1f1f1-f1f1-f1f1-f1f1-f1f1f1f1f1f1"),
                     TenantId = defaultTenant.Id,
                     PlateNumber = "V8G-942",
                     DriverName = "Carlos Mendoza",
@@ -178,7 +178,7 @@ namespace AcopiGo.Infrastructure.Data
                 };
                 var truck2 = new TransportUnit
                 {
-                    Id = Guid.Parse("t2t2t2t2-t2t2-t2t2-t2t2-t2t2t2t2t2t2"),
+                    Id = Guid.Parse("f2f2f2f2-f2f2-f2f2-f2f2-f2f2f2f2f2f2"),
                     TenantId = defaultTenant.Id,
                     PlateNumber = "T5C-112",
                     DriverName = "José Diaz",

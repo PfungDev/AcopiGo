@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "AcopiGo.Web",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-BugyA1qND/XAP8iv9Tkb3he+ns4ffgczsMOmIYnrAf8=",
+    "hash": "sha256-zIg3B0b8TgwIniI573E+EZGyz5iD/yizru3XlNeVZ4Y=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.ikrs475e5v.js"
@@ -1236,8 +1236,8 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "AcopiGo.Shared.wasm",
-        "name": "AcopiGo.Shared.44f21zx5ol.wasm",
-        "hash": "sha256-/Om7QVgKFhTgD4DeMJNeWIfh0qWRSV2OlX/t7L3PNl4=",
+        "name": "AcopiGo.Shared.ufc9jv7sw2.wasm",
+        "hash": "sha256-xhkIgs/hs4vbXAvU6ADJcJ1nujUshPLNVwSWD0ysTrE=",
         "cache": "force-cache"
       },
       {
@@ -1248,22 +1248,22 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "AcopiGo.Web.wasm",
-        "name": "AcopiGo.Web.7p41bdll75.wasm",
-        "hash": "sha256-9WLYRHmWRvWwLyB43QzLPtxOYogJ45rctY2dSwl3l8w=",
+        "name": "AcopiGo.Web.zjuf7zbgsw.wasm",
+        "hash": "sha256-b8u4OuiQbIUv0TGnrnTZKaVn6QagORTkUT2nKD3ENKs=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
         "virtualPath": "AcopiGo.Shared.pdb",
-        "name": "AcopiGo.Shared.qgqe2dkm18.pdb",
-        "hash": "sha256-hizAX+nINzWmha7D0mfRHXuzJ24oKEIw+ulWlwba3wk=",
+        "name": "AcopiGo.Shared.ruh78o1ylz.pdb",
+        "hash": "sha256-3bEJFCDTy9ehouKKl4u6f6VXE1izUkWUj8SU4TPUPl8=",
         "cache": "force-cache"
       },
       {
         "virtualPath": "AcopiGo.Web.pdb",
-        "name": "AcopiGo.Web.mtnykew62b.pdb",
-        "hash": "sha256-5kZMOa6wtIXyeCJx7YiuH7MSJTUiA0kzrMXBikUzO/I=",
+        "name": "AcopiGo.Web.88gizbmnk3.pdb",
+        "hash": "sha256-qFG2pyiKFWk2FD90dR/x3oecpAgHXILAqciBlHK/6nY=",
         "cache": "force-cache"
       }
     ],

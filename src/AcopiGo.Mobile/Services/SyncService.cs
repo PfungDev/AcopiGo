@@ -15,7 +15,7 @@ namespace AcopiGo.Mobile.Services
     public class SyncService
     {
         private readonly HttpClient _httpClient;
-        private string _baseUrl = "http://localhost:5003/"; // Fallback for Windows desktop run
+        private string _baseUrl = "http://localhost:6005/"; // Fallback for Windows desktop run
         private string? _token;
         
         public string BaseUrl
@@ -44,7 +44,7 @@ namespace AcopiGo.Mobile.Services
             }
             else
             {
-                BaseUrl = $"http://{ipAddressOrUrl}:5003/";
+                BaseUrl = $"http://{ipAddressOrUrl}:6005/";
             }
 
             if (!string.IsNullOrEmpty(token))

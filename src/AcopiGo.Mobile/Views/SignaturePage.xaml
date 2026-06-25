@@ -4,24 +4,24 @@
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="AcopiGo.Mobile.Views.SignaturePage"
              Title="Firma de Conformidad"
-             BackgroundColor="#0a0f0d">
+             BackgroundColor="{StaticResource DarkBg}">
 
     <Grid RowDefinitions="Auto, *, Auto" Padding="20">
 
         <!-- Summary Panel -->
         <Border Grid.Row="0"
-                BackgroundColor="#111a16"
-                Stroke="#52b788"
+                BackgroundColor="{StaticResource CardBg}"
+                Stroke="{StaticResource BrandGreen}"
                 StrokeThickness="1"
                 StrokeShape="RoundRectangle 12"
                 Padding="15"
                 Margin="0,0,0,15">
             <VerticalStackLayout Spacing="5">
-                <Label Text="RESUMEN DE ACOPIO" TextColor="#52b788" FontAttributes="Bold" FontSize="11" />
+                <Label Text="RESUMEN DE ACOPIO" TextColor="{StaticResource BrandGreen}" FontAttributes="Bold" FontSize="11" />
                 <Label x:Name="FarmerLabel" Text="Agricultor: -" TextColor="#ffffff" FontSize="16" FontAttributes="Bold" />
                 <Grid ColumnDefinitions="*,*">
-                    <Label x:Name="BagsLabel" Grid.Column="0" Text="Sacos: 0" TextColor="#b7c4be" FontSize="14" />
-                    <Label x:Name="WeightLabel" Grid.Column="1" Text="Peso Neto: 0.00 Kg" TextColor="#52b788" FontAttributes="Bold" FontSize="15" HorizontalOptions="End" />
+                    <Label x:Name="BagsLabel" Grid.Column="0" Text="Sacos: 0" TextColor="{StaticResource MutedText}" FontSize="14" />
+                    <Label x:Name="WeightLabel" Grid.Column="1" Text="Peso Neto: 0.00 Kg" TextColor="{StaticResource BrandGreen}" FontAttributes="Bold" FontSize="15" HorizontalOptions="End" />
                 </Grid>
             </VerticalStackLayout>
         </Border>
@@ -35,12 +35,12 @@
                    HorizontalOptions="Center" />
             
             <Label Text="Dibuje la firma directamente en la pantalla de la tablet"
-                   TextColor="#6c7f76"
+                   TextColor="{StaticResource MutedText}"
                    FontSize="12"
                    HorizontalOptions="Center"
                    Margin="0,-5,0,10" />
 
-            <Border Stroke="#52b788"
+            <Border Stroke="{StaticResource BrandGreen}"
                     StrokeThickness="2"
                     StrokeShape="RoundRectangle 8"
                     HeightRequest="240"
@@ -56,10 +56,10 @@
 
             <Button Text="LIMPIAR FIRMA"
                     Clicked="OnClearClicked"
-                    BackgroundColor="#111a16"
-                    TextColor="#e63946"
-                    BorderColor="#e63946"
-                    BorderWidth="1"
+                    BackgroundColor="{StaticResource CardBg}"
+                    TextColor="{StaticResource DangerRed}"
+                    BorderColor="{StaticResource DangerRed}"
+                    BorderWidth="1.5"
                     FontAttributes="Bold"
                     FontSize="14"
                     HeightRequest="45"
@@ -75,7 +75,7 @@
                     Clicked="OnBackClicked"
                     BackgroundColor="Transparent"
                     TextColor="#ffffff"
-                    BorderColor="#6c7f76"
+                    BorderColor="{StaticResource MutedText}"
                     BorderWidth="1"
                     FontAttributes="Bold"
                     FontSize="16"
@@ -85,8 +85,8 @@
             <Button Grid.Column="1"
                     Text="GUARDAR TICKET"
                     Clicked="OnSaveClicked"
-                    BackgroundColor="#52b788"
-                    TextColor="#0c1310"
+                    BackgroundColor="{StaticResource BrandOrange}"
+                    TextColor="#ffffff"
                     FontAttributes="Bold"
                     FontSize="16"
                     HeightRequest="55"

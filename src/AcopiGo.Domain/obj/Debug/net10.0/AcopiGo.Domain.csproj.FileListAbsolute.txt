@@ -13,3 +13,4 @@ D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\obj\Debug\net10.0\AcopiGo.Doma
 D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\obj\Debug\net10.0\refint\AcopiGo.Domain.dll
 D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\obj\Debug\net10.0\AcopiGo.Domain.pdb
 D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\obj\Debug\net10.0\ref\AcopiGo.Domain.dll
+D:\Desarrollos\AcopiGO\AcopiGo\src\AcopiGo.Domain\obj\Debug\net10.0\AcopiGo.Domain.sourcelink.json

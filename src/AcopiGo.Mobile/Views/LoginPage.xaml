@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AcopiGo.Mobile.Views.LoginPage"
              Title="Iniciar Sesión"
-             BackgroundColor="#0a0f0d"
+             BackgroundColor="{StaticResource DarkBg}"
              NavigationPage.HasNavigationBar="False">
 
     <ScrollView>
@@ -12,20 +12,11 @@
                              VerticalOptions="Center">
 
             <!-- Logo -->
-            <Border StrokeShape="RoundRectangle 12"
-                    Stroke="#52b788"
-                    StrokeThickness="2"
-                    HeightRequest="80"
-                    WidthRequest="80"
-                    BackgroundColor="#111a16"
-                    HorizontalOptions="Center">
-                <Label Text="A"
-                       TextColor="#52b788"
-                       FontAttributes="Bold"
-                       FontSize="40"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
-            </Border>
+            <Image Source="logo.png"
+                   HeightRequest="75"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,10" />
 
             <Label Text="AcopiGO Móvil"
                    TextColor="#ffffff"
@@ -34,7 +25,7 @@
                    HorizontalOptions="Center" />
 
             <Label Text="Terminal de Acopio de Campo"
-                   TextColor="#b7c4be"
+                   TextColor="{StaticResource MutedText}"
                    FontSize="16"
                    HorizontalOptions="Center"
                    Margin="0,-15,0,20" />
@@ -42,30 +33,30 @@
             <!-- Server IP Configuration -->
             <VerticalStackLayout Spacing="8">
                 <Label Text="Dirección IP o URL del Servidor"
-                       TextColor="#52b788"
+                       TextColor="{StaticResource BrandOrange}"
                        FontAttributes="Bold"
                        FontSize="14" />
                 <Entry x:Name="ServerEntry"
                        Text="localhost"
                        Placeholder="Ej. 192.168.1.100 o localhost"
                        TextColor="#ffffff"
-                       PlaceholderColor="#6c7f76"
-                       BackgroundColor="#111a16"
+                       PlaceholderColor="{StaticResource MutedText}"
+                       BackgroundColor="{StaticResource CardBg}"
                        HeightRequest="50" />
             </VerticalStackLayout>
 
             <!-- Username -->
             <VerticalStackLayout Spacing="8">
                 <Label Text="Usuario / Correo"
-                       TextColor="#52b788"
+                       TextColor="{StaticResource BrandOrange}"
                        FontAttributes="Bold"
                        FontSize="14" />
                 <Entry x:Name="UsernameEntry"
                        Text="supervisor@norte.com"
                        Placeholder="Ej. supervisor@correo.com"
                        TextColor="#ffffff"
-                       PlaceholderColor="#6c7f76"
-                       BackgroundColor="#111a16"
+                       PlaceholderColor="{StaticResource MutedText}"
+                       BackgroundColor="{StaticResource CardBg}"
                        Keyboard="Email"
                        HeightRequest="50" />
             </VerticalStackLayout>
@@ -73,7 +64,7 @@
             <!-- Password -->
             <VerticalStackLayout Spacing="8">
                 <Label Text="Contraseña"
-                       TextColor="#52b788"
+                       TextColor="{StaticResource BrandOrange}"
                        FontAttributes="Bold"
                        FontSize="14" />
                 <Entry x:Name="PasswordEntry"
@@ -81,14 +72,14 @@
                        Placeholder="••••••••"
                        IsPassword="True"
                        TextColor="#ffffff"
-                       PlaceholderColor="#6c7f76"
-                       BackgroundColor="#111a16"
+                       PlaceholderColor="{StaticResource MutedText}"
+                       BackgroundColor="{StaticResource CardBg}"
                        HeightRequest="50" />
             </VerticalStackLayout>
 
             <!-- Error Label -->
             <Label x:Name="ErrorLabel"
-                   TextColor="#e63946"
+                   TextColor="{StaticResource DangerRed}"
                    FontSize="14"
                    HorizontalOptions="Center"
                    IsVisible="False"
@@ -97,8 +88,8 @@
             <!-- Submit Button -->
             <Button Text="INGRESAR"
                     Clicked="OnLoginClicked"
-                    BackgroundColor="#52b788"
-                    TextColor="#0c1310"
+                    BackgroundColor="{StaticResource BrandOrange}"
+                    TextColor="#ffffff"
                     FontAttributes="Bold"
                     FontSize="16"
                     HeightRequest="55"
@@ -108,7 +99,7 @@
             <ActivityIndicator x:Name="LoadingIndicator"
                                IsRunning="False"
                                IsVisible="False"
-                               Color="#52b788"
+                               Color="{StaticResource BrandOrange}"
                                HorizontalOptions="Center" />
 
         </VerticalStackLayout>

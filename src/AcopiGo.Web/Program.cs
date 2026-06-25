@@ -14,7 +14,7 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 // Point HttpClient to the backend Web API port
 builder.Services.AddScoped(sp => new HttpClient 
 { 
-    BaseAddress = new Uri("http://localhost:5003/") 
+    BaseAddress = new Uri("http://localhost:6005/") 
 });
 
 builder.Services.AddScoped<LocalStorageHelper>();

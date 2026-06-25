@@ -84,11 +84,20 @@ namespace AcopiGo.Mobile.Views
                 var dashboard = Navigation.NavigationStack.FirstOrDefault(p => p is DashboardPage);
                 if (dashboard != null)
                 {
-                    // Pop back to the dashboard page directly
-                    while (Navigation.NavigationStack.Last() != dashboard)
+                    // Remove all intermediate pages in the stack synchronously to avoid concurrent pop crashes
+                    var pagesToRemove = Navigation.NavigationStack
+                        .SkipWhile(p => p != dashboard)
+                        .Skip(1) // Keep dashboard
+                        .SkipLast(1) // Keep current page (SignaturePage)
+                        .ToList();
+
+                    foreach (var page in pagesToRemove)
                     {
-                        await Navigation.PopAsync(animated: false);
+                        Navigation.RemovePage(page);
                     }
+
+                    // Now safely pop the current page to land on DashboardPage
+                    await Navigation.PopAsync();
                 }
                 else
                 {

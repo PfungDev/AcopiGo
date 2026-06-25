@@ -7,10 +7,9 @@
 
 <div class="login-overlay">
     <div class="login-card glass-panel">
-        <div class="login-header">
-            <div class="login-logo">A</div>
-            <h2 style="font-weight: 700; font-size: 1.6rem; letter-spacing: 0.5px;">AcopiGO</h2>
-            <p style="font-size: 0.9rem; color: var(--text-muted);">Plataforma de Acopio Agrícola SaaS</p>
+        <div class="login-header" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; margin-bottom: 24px;">
+            <img src="logo.png" alt="AcopiGO Logo" style="max-height: 80px; max-width: 100%; object-fit: contain; margin-bottom: 5px;" />
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: -5px;">Plataforma de Acopio Agrícola SaaS</p>
         </div>
 
         @if (!string.IsNullOrEmpty(_errorMessage))
