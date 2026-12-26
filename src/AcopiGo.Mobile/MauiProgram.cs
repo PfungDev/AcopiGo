@@ -13,8 +13,9 @@ public static class MauiProgram
 			.UseMauiCommunityToolkit()
 			.ConfigureFonts(fonts =>
 			{
-				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+				fonts.AddFont("Inter_400Regular.ttf", "InterRegular");
+				fonts.AddFont("Inter_700Bold.ttf", "InterBold");
+				fonts.AddFont("Montserrat_700Bold.ttf", "MontserratBold");
 			});
 
 #if DEBUG

@@ -2,7 +2,7 @@
 @inject ApiService Api
 @inject NavigationManager Navigation
 
-<div class="app-container">
+<div class="app-container" data-theme="@(_darkTheme ? "dark" : "light")">
     @if (_isInitialized)
     {
         @if (_isAuthenticated)
@@ -15,6 +15,7 @@
                 <header class="main-header glass-panel" style="border-radius: 0; border-left: none; border-right: none; border-top: none;">
                     <div class="page-title">AcopiGO Control</div>
                     <div class="user-profile">
+                        <button type="button" class="btn btn-secondary" @onclick="ToggleTheme">@(_darkTheme ? "Modo claro" : "Modo oscuro")</button>
                         <div class="user-avatar">
                             @(string.IsNullOrEmpty(Api.FullName) ? "U" : Api.FullName.Substring(0, Math.Min(2, Api.FullName.Length)).ToUpper())
                         </div>
@@ -36,7 +37,8 @@
         }
         else
         {
-            <main style="width: 100%; min-height: 100vh;">
+            <main style="width: 100%; min-height: 100vh; position: relative;">
+                <div class="guest-theme"><button type="button" class="btn btn-secondary" @onclick="ToggleTheme">@(_darkTheme ? "Modo claro" : "Modo oscuro")</button></div>
                 @Body
             </main>
         }
@@ -50,6 +52,9 @@
 </div>
 
 @code {
+    private bool _darkTheme;
+    private void ToggleTheme() => _darkTheme = !_darkTheme;
+
     private bool _isInitialized = false;
     private bool _isAuthenticated = false;
 

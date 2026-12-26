@@ -17,33 +17,33 @@ else
         <!-- Welcome Message -->
         <div style="margin-bottom: 32px;">
             <h1 style="font-weight: 800; font-size: 2rem; margin-bottom: 4px;">¡Hola, @Api.FullName!</h1>
-            <p style="color: var(--text-muted); font-size: 0.95rem;">Aquí tienes el estado operativo de acopio en campo de hoy.</p>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Resumen operativo de los registros disponibles.</p>
         </div>
 
         <!-- KPI Grid -->
         <div class="kpi-grid">
             <div class="kpi-card glass-panel">
-                <div class="kpi-title">Total Acopiado</div>
-                <div class="kpi-value">@_totalKg.ToString("N0") <span style="font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);">Kg</span></div>
+                <div class="kpi-title">Peso neto acopiado</div>
+                <div class="kpi-value">@_totalKg.ToString("N2") <span style="font-size: 1.2rem; font-weight: 500; color: var(--text-secondary);">Kg</span></div>
                 <div class="kpi-sub">@_totalBags sacos registrados</div>
             </div>
 
             <div class="kpi-card glass-panel" style="--primary: var(--info);">
-                <div class="kpi-title">Camiones Activos</div>
+                <div class="kpi-title">Vehículos con registro</div>
                 <div class="kpi-value">@_activeTrucks</div>
-                <div class="kpi-sub">Unidades de transporte en ruta</div>
+                <div class="kpi-sub">Unidades de transporte registradas</div>
             </div>
 
             <div class="kpi-card glass-panel" style="--primary: var(--warning);">
-                <div class="kpi-title">Liquidaciones Pendientes</div>
+                <div class="kpi-title">GRE con número</div>
                 <div class="kpi-value">@_pendingLiquidations</div>
-                <div class="kpi-sub">Guias de remisión emitidas</div>
+                <div class="kpi-sub">Tickets con número de guía</div>
             </div>
 
             <div class="kpi-card glass-panel" style="--primary: var(--success);">
-                <div class="kpi-title">Total Transacciones</div>
+                <div class="kpi-title">Tickets registrados</div>
                 <div class="kpi-value">@_totalTickets</div>
-                <div class="kpi-sub">Tickets sincronizados desde campo</div>
+                <div class="kpi-sub">Registros recibidos desde campo</div>
             </div>
         </div>
 
@@ -67,8 +67,8 @@ else
                                     <span>@stat.Key</span>
                                     <span>@stat.Value.ToString("N0") Kg (@pct%)</span>
                                 </div>
-                                <div style="height: 12px; background-color: rgba(255,255,255,0.05); border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
-                                    <div style="height: 100%; width: @(pct)%; background: linear-gradient(90deg, #1b4332, var(--primary)); border-radius: 6px; box-shadow: 0 0 10px var(--primary-glow);"></div>
+                                <div style="height: 12px; background-color: var(--acg-surface-alt); border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
+                                    <div style="height: 100%; width: @(pct)%; background: var(--acg-brand-crop); border-radius: 6px; box-shadow: 0 0 10px var(--primary-glow);"></div>
                                 </div>
                             </div>
                         }
@@ -102,8 +102,8 @@ else
                                     <span>@farmer.Name</span>
                                     <span>@farmer.Weight.ToString("N0") Kg</span>
                                 </div>
-                                <div style="height: 8px; background-color: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden;">
-                                    <div style="height: 100%; width: @(widthPct)%; background: linear-gradient(90deg, #00b4d8, var(--info)); border-radius: 4px;"></div>
+                                <div style="height: 8px; background-color: var(--acg-surface-alt); border-radius: 4px; overflow: hidden;">
+                                    <div style="height: 100%; width: @(widthPct)%; background: var(--info); border-radius: 4px;"></div>
                                 </div>
                             </div>
                         }

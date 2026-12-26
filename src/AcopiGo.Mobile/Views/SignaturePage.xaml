@@ -4,24 +4,24 @@
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="AcopiGo.Mobile.Views.SignaturePage"
              Title="Firma de Conformidad"
-             BackgroundColor="{StaticResource DarkBg}">
+             BackgroundColor="{AppThemeBinding Light={StaticResource AcgBgLight}, Dark={StaticResource AcgBgDark}}">
 
     <Grid RowDefinitions="Auto, *, Auto" Padding="20">
 
         <!-- Summary Panel -->
         <Border Grid.Row="0"
-                BackgroundColor="{StaticResource CardBg}"
-                Stroke="{StaticResource BrandGreen}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
+                Stroke="{AppThemeBinding Light={StaticResource AcgBorderLight}, Dark={StaticResource AcgBorderDark}}"
                 StrokeThickness="1"
                 StrokeShape="RoundRectangle 12"
                 Padding="15"
                 Margin="0,0,0,15">
             <VerticalStackLayout Spacing="5">
-                <Label Text="RESUMEN DE ACOPIO" TextColor="{StaticResource BrandGreen}" FontAttributes="Bold" FontSize="11" />
-                <Label x:Name="FarmerLabel" Text="Agricultor: -" TextColor="#ffffff" FontSize="16" FontAttributes="Bold" />
+                <Label Text="RESUMEN DE ACOPIO" TextColor="{AppThemeBinding Light={StaticResource AcgSuccessLight}, Dark={StaticResource AcgSuccessDark}}" FontFamily="InterBold" FontSize="11" />
+                <Label x:Name="FarmerLabel" Text="Agricultor: -" TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}" FontSize="16" FontFamily="InterBold" />
                 <Grid ColumnDefinitions="*,*">
-                    <Label x:Name="BagsLabel" Grid.Column="0" Text="Sacos: 0" TextColor="{StaticResource MutedText}" FontSize="14" />
-                    <Label x:Name="WeightLabel" Grid.Column="1" Text="Peso Neto: 0.00 Kg" TextColor="{StaticResource BrandGreen}" FontAttributes="Bold" FontSize="15" HorizontalOptions="End" />
+                    <Label x:Name="BagsLabel" Grid.Column="0" Text="Sacos: 0" TextColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}" FontSize="14" />
+                    <Label x:Name="WeightLabel" Grid.Column="1" Text="Peso Neto: 0.00 Kg" TextColor="{AppThemeBinding Light={StaticResource AcgSuccessLight}, Dark={StaticResource AcgSuccessDark}}" FontFamily="InterBold" FontSize="15" HorizontalOptions="End" />
                 </Grid>
             </VerticalStackLayout>
         </Border>
@@ -29,18 +29,18 @@
         <!-- Signature Canvas -->
         <VerticalStackLayout Grid.Row="1" Spacing="10" VerticalOptions="CenterAndExpand">
             <Label Text="Firma Digital del Agricultor"
-                   TextColor="#ffffff"
-                   FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
+                   FontFamily="InterBold"
                    FontSize="16"
                    HorizontalOptions="Center" />
             
             <Label Text="Dibuje la firma directamente en la pantalla de la tablet"
-                   TextColor="{StaticResource MutedText}"
+                   TextColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}"
                    FontSize="12"
                    HorizontalOptions="Center"
                    Margin="0,-5,0,10" />
 
-            <Border Stroke="{StaticResource BrandGreen}"
+            <Border Stroke="{AppThemeBinding Light={StaticResource AcgBorderLight}, Dark={StaticResource AcgBorderDark}}"
                     StrokeThickness="2"
                     StrokeShape="RoundRectangle 8"
                     HeightRequest="240"
@@ -56,13 +56,13 @@
 
             <Button Text="LIMPIAR FIRMA"
                     Clicked="OnClearClicked"
-                    BackgroundColor="{StaticResource CardBg}"
-                    TextColor="{StaticResource DangerRed}"
-                    BorderColor="{StaticResource DangerRed}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
+                    TextColor="{AppThemeBinding Light={StaticResource AcgErrorLight}, Dark={StaticResource AcgErrorDark}}"
+                    BorderColor="{AppThemeBinding Light={StaticResource AcgErrorLight}, Dark={StaticResource AcgErrorDark}}"
                     BorderWidth="1.5"
-                    FontAttributes="Bold"
+                    FontFamily="InterBold"
                     FontSize="14"
-                    HeightRequest="45"
+                    HeightRequest="48"
                     CornerRadius="8"
                     WidthRequest="180"
                     HorizontalOptions="Center" />
@@ -74,10 +74,10 @@
                     Text="REGRESAR"
                     Clicked="OnBackClicked"
                     BackgroundColor="Transparent"
-                    TextColor="#ffffff"
-                    BorderColor="{StaticResource MutedText}"
+                    TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
+                    BorderColor="{AppThemeBinding Light={StaticResource AcgControlBorderLight}, Dark={StaticResource AcgControlBorderDark}}"
                     BorderWidth="1"
-                    FontAttributes="Bold"
+                    FontFamily="InterBold"
                     FontSize="16"
                     HeightRequest="55"
                     CornerRadius="10" />
@@ -85,9 +85,9 @@
             <Button Grid.Column="1"
                     Text="GUARDAR TICKET"
                     Clicked="OnSaveClicked"
-                    BackgroundColor="{StaticResource BrandOrange}"
-                    TextColor="#ffffff"
-                    FontAttributes="Bold"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource AcgActionLight}, Dark={StaticResource AcgActionDark}}"
+                    TextColor="{AppThemeBinding Light={StaticResource AcgOnActionLight}, Dark={StaticResource AcgOnActionDark}}"
+                    FontFamily="InterBold"
                     FontSize="16"
                     HeightRequest="55"
                     CornerRadius="10" />
