@@ -3,20 +3,24 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AcopiGo.Mobile.Views.DashboardPage"
              Title="Panel del Supervisor"
-             BackgroundColor="{StaticResource DarkBg}"
+             BackgroundColor="{AppThemeBinding Light={StaticResource AcgBgLight}, Dark={StaticResource AcgBgDark}}"
              NavigationPage.HasNavigationBar="False">
 
     <Grid RowDefinitions="Auto, *, Auto" Padding="20">
         
         <!-- Header -->
         <VerticalStackLayout Grid.Row="0" Spacing="5" Margin="0,10,0,15">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Image Source="{AppThemeBinding Light=acg_compact_light.png, Dark=acg_compact_dark.png}" HeightRequest="36" WidthRequest="150" HorizontalOptions="Start" Aspect="AspectFit" />
+                <Button Grid.Column="1" Text="Cambiar tema" Clicked="OnToggleThemeClicked" HorizontalOptions="End" BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}" TextColor="{AppThemeBinding Light={StaticResource AcgLinkLight}, Dark={StaticResource AcgLinkDark}}" BorderColor="{AppThemeBinding Light={StaticResource AcgControlBorderLight}, Dark={StaticResource AcgControlBorderDark}}" BorderWidth="1" HeightRequest="48" CornerRadius="8" />
+            </Grid>
             <Label x:Name="WelcomeLabel"
                    Text="Hola, Supervisor"
-                   TextColor="#ffffff"
+                   TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
                    FontSize="22"
-                   FontAttributes="Bold" />
+                   FontFamily="MontserratBold" />
             <Label Text="Terminal Móvil de Campo"
-                   TextColor="{StaticResource MutedText}"
+                   TextColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}"
                    FontSize="14" />
         </VerticalStackLayout>
 
@@ -25,38 +29,38 @@
             <VerticalStackLayout Spacing="15">
                 
                 <!-- Quick Stats Card -->
-                <Border BackgroundColor="{StaticResource CardBg}"
-                        Stroke="{StaticResource BrandGreen}"
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
+                        Stroke="{AppThemeBinding Light={StaticResource AcgBorderLight}, Dark={StaticResource AcgBorderDark}}"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 12"
                         Padding="20"
                         Margin="0,0,0,5">
                     <VerticalStackLayout Spacing="10">
                         <Label Text="ESTADO DE CARGA LOCAL"
-                               TextColor="{StaticResource MutedText}"
-                               FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}"
+                               FontFamily="InterBold"
                                FontSize="12" />
                         
                         <Grid ColumnDefinitions="*,*">
                             <VerticalStackLayout Grid.Column="0">
                                 <Label x:Name="UnsyncedLabel"
                                        Text="0"
-                                       TextColor="{StaticResource DangerRed}"
+                                       TextColor="{AppThemeBinding Light={StaticResource AcgWarningLight}, Dark={StaticResource AcgWarningDark}}"
                                        FontSize="32"
-                                       FontAttributes="Bold" />
+                                       FontFamily="InterBold" />
                                 <Label Text="Por Sincronizar"
-                                       TextColor="{StaticResource MutedText}"
+                                       TextColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}"
                                        FontSize="12" />
                             </VerticalStackLayout>
                             
                             <VerticalStackLayout Grid.Column="1">
                                 <Label x:Name="TotalLocalLabel"
                                        Text="0"
-                                       TextColor="{StaticResource BrandGreen}"
+                                       TextColor="{AppThemeBinding Light={StaticResource AcgSuccessLight}, Dark={StaticResource AcgSuccessDark}}"
                                        FontSize="32"
-                                       FontAttributes="Bold" />
+                                       FontFamily="InterBold" />
                                 <Label Text="Pesajes Hoy"
-                                       TextColor="{StaticResource MutedText}"
+                                       TextColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}"
                                        FontSize="12" />
                             </VerticalStackLayout>
                         </Grid>
@@ -66,9 +70,9 @@
                 <!-- Major Actions -->
                 <Button Text="NUEVO PESAJE EN CAMPO"
                         Clicked="OnNewCollectionClicked"
-                        BackgroundColor="{StaticResource BrandOrange}"
-                        TextColor="#ffffff"
-                        FontAttributes="Bold"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource AcgActionLight}, Dark={StaticResource AcgActionDark}}"
+                        TextColor="{AppThemeBinding Light={StaticResource AcgOnActionLight}, Dark={StaticResource AcgOnActionDark}}"
+                        FontFamily="InterBold"
                         FontSize="18"
                         HeightRequest="60"
                         CornerRadius="10" />
@@ -76,11 +80,11 @@
                 <Button x:Name="SyncBtn"
                         Text="SINCRONIZAR DATOS"
                         Clicked="OnSyncClicked"
-                        BackgroundColor="{StaticResource CardBg}"
-                        TextColor="{StaticResource BrandOrange}"
-                        BorderColor="{StaticResource BrandOrange}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
+                        TextColor="{AppThemeBinding Light={StaticResource AcgLinkLight}, Dark={StaticResource AcgLinkDark}}"
+                        BorderColor="{AppThemeBinding Light={StaticResource AcgActionLight}, Dark={StaticResource AcgActionDark}}"
                         BorderWidth="2"
-                        FontAttributes="Bold"
+                        FontFamily="InterBold"
                         FontSize="16"
                         HeightRequest="55"
                         CornerRadius="10" />
@@ -88,14 +92,14 @@
                 <!-- Sync Log Label -->
                 <Label x:Name="SyncStatusLabel"
                        Text="Catálogos locales al día."
-                       TextColor="{StaticResource MutedText}"
+                       TextColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}"
                        FontSize="13"
                        HorizontalOptions="Center" />
 
                 <!-- Local Tickets list title -->
                 <Label Text="Últimos Pesajes Registrados en la Tablet"
-                       TextColor="#ffffff"
-                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
+                       FontFamily="InterBold"
                        FontSize="16"
                        Margin="0,5,0,0" />
 
@@ -105,7 +109,7 @@
                                  Margin="0,5,0,0">
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
-                            <Border BackgroundColor="{StaticResource CardBg}"
+                            <Border BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
                                     Stroke="Transparent"
                                     StrokeShape="RoundRectangle 8"
                                     Padding="12"
@@ -113,24 +117,24 @@
                                 <Grid ColumnDefinitions="*, Auto">
                                     <VerticalStackLayout Grid.Column="0" Spacing="2">
                                         <Label Text="{Binding TicketNumber}"
-                                               TextColor="{StaticResource BrandOrange}"
-                                               FontAttributes="Bold"
+                                               TextColor="{AppThemeBinding Light={StaticResource AcgLinkLight}, Dark={StaticResource AcgLinkDark}}"
+                                               FontFamily="InterBold"
                                                FontSize="15" />
                                         <Label Text="{Binding FarmerName}"
-                                               TextColor="#ffffff"
+                                               TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
                                                FontSize="13" />
                                         <Label Text="{Binding ProductName}"
-                                               TextColor="{StaticResource MutedText}"
+                                               TextColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}"
                                                FontSize="11" />
                                     </VerticalStackLayout>
                                     <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center">
                                         <Label Text="{Binding NetWeight, StringFormat='{0:N1} Kg'}"
-                                               TextColor="#ffffff"
-                                               FontAttributes="Bold"
+                                               TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
+                                               FontFamily="InterBold"
                                                FontSize="15"
                                                HorizontalOptions="End" />
                                         <Label Text="Sincronizado"
-                                               TextColor="{StaticResource SuccessGreen}"
+                                               TextColor="{AppThemeBinding Light={StaticResource AcgSuccessLight}, Dark={StaticResource AcgSuccessDark}}"
                                                FontSize="11"
                                                HorizontalOptions="End">
                                             <Label.Triggers>
@@ -143,7 +147,7 @@
                                             </Label.Triggers>
                                         </Label>
                                         <Label Text="Pendiente"
-                                               TextColor="{StaticResource DangerRed}"
+                                               TextColor="{AppThemeBinding Light={StaticResource AcgWarningLight}, Dark={StaticResource AcgWarningDark}}"
                                                FontSize="11"
                                                HorizontalOptions="End">
                                             <Label.Triggers>
@@ -169,13 +173,13 @@
         <Button Grid.Row="2"
                 Text="CERRAR SESIÓN"
                 Clicked="OnLogoutClicked"
-                BackgroundColor="{StaticResource CardBg}"
-                TextColor="{StaticResource DangerRed}"
-                BorderColor="{StaticResource DangerRed}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
+                TextColor="{AppThemeBinding Light={StaticResource AcgErrorLight}, Dark={StaticResource AcgErrorDark}}"
+                BorderColor="{AppThemeBinding Light={StaticResource AcgErrorLight}, Dark={StaticResource AcgErrorDark}}"
                 BorderWidth="1.5"
-                FontAttributes="Bold"
+                FontFamily="InterBold"
                 FontSize="14"
-                HeightRequest="45"
+                HeightRequest="48"
                 CornerRadius="8"
                 VerticalOptions="End"
                 Margin="0,10,0,0" />

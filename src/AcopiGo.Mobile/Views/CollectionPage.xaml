@@ -3,22 +3,22 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AcopiGo.Mobile.Views.CollectionPage"
              Title="Registro de Pesaje"
-             BackgroundColor="{StaticResource DarkBg}">
+             BackgroundColor="{AppThemeBinding Light={StaticResource AcgBgLight}, Dark={StaticResource AcgBgDark}}">
 
     <ScrollView>
         <VerticalStackLayout Spacing="15" Padding="20">
             
             <Label Text="Formulario de Pesaje en Campo"
-                   TextColor="#ffffff"
+                   TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
                    FontSize="20"
-                   FontAttributes="Bold"
+                   FontFamily="InterBold"
                    Margin="0,0,0,10" />
 
             <!-- Farmer Selection -->
             <VerticalStackLayout Spacing="5">
-                <Label Text="Agricultor" TextColor="{StaticResource BrandOrange}" FontAttributes="Bold" />
-                <Border BackgroundColor="{StaticResource CardBg}"
-                        Stroke="{StaticResource BorderBlue}"
+                <Label Text="Agricultor" TextColor="{AppThemeBinding Light={StaticResource AcgLinkLight}, Dark={StaticResource AcgLinkDark}}" FontFamily="InterBold" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
+                        Stroke="{AppThemeBinding Light={StaticResource AcgControlBorderLight}, Dark={StaticResource AcgControlBorderDark}}"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 8"
                         HeightRequest="50"
@@ -26,7 +26,7 @@
                     <Picker x:Name="FarmerPicker"
                             Title="Seleccione el Agricultor"
                             SelectedIndexChanged="OnFarmerSelected"
-                            TextColor="#ffffff"
+                            TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
                             TitleColor="{StaticResource MutedText}"
                             BackgroundColor="Transparent"
                             VerticalOptions="Center" />
@@ -35,16 +35,16 @@
 
             <!-- Field Selection -->
             <VerticalStackLayout Spacing="5">
-                <Label Text="Campo / Lote" TextColor="{StaticResource BrandOrange}" FontAttributes="Bold" />
-                <Border BackgroundColor="{StaticResource CardBg}"
-                        Stroke="{StaticResource BorderBlue}"
+                <Label Text="Campo / Lote" TextColor="{AppThemeBinding Light={StaticResource AcgLinkLight}, Dark={StaticResource AcgLinkDark}}" FontFamily="InterBold" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
+                        Stroke="{AppThemeBinding Light={StaticResource AcgControlBorderLight}, Dark={StaticResource AcgControlBorderDark}}"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 8"
                         HeightRequest="50"
                         Padding="10,0">
                     <Picker x:Name="FieldPicker"
                             Title="Seleccione el Campo"
-                            TextColor="#ffffff"
+                            TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
                             TitleColor="{StaticResource MutedText}"
                             BackgroundColor="Transparent"
                             VerticalOptions="Center" />
@@ -53,16 +53,16 @@
 
             <!-- Product Selection -->
             <VerticalStackLayout Spacing="5">
-                <Label Text="Producto" TextColor="{StaticResource BrandOrange}" FontAttributes="Bold" />
-                <Border BackgroundColor="{StaticResource CardBg}"
-                        Stroke="{StaticResource BorderBlue}"
+                <Label Text="Producto" TextColor="{AppThemeBinding Light={StaticResource AcgLinkLight}, Dark={StaticResource AcgLinkDark}}" FontFamily="InterBold" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
+                        Stroke="{AppThemeBinding Light={StaticResource AcgControlBorderLight}, Dark={StaticResource AcgControlBorderDark}}"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 8"
                         HeightRequest="50"
                         Padding="10,0">
                     <Picker x:Name="ProductPicker"
                             Title="Seleccione el Producto"
-                            TextColor="#ffffff"
+                            TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
                             TitleColor="{StaticResource MutedText}"
                             BackgroundColor="Transparent"
                             VerticalOptions="Center" />
@@ -71,16 +71,16 @@
 
             <!-- Transport Unit -->
             <VerticalStackLayout Spacing="5">
-                <Label Text="Camión de Transporte" TextColor="{StaticResource BrandOrange}" FontAttributes="Bold" />
-                <Border BackgroundColor="{StaticResource CardBg}"
-                        Stroke="{StaticResource BorderBlue}"
+                <Label Text="Camión de Transporte" TextColor="{AppThemeBinding Light={StaticResource AcgLinkLight}, Dark={StaticResource AcgLinkDark}}" FontFamily="InterBold" />
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
+                        Stroke="{AppThemeBinding Light={StaticResource AcgControlBorderLight}, Dark={StaticResource AcgControlBorderDark}}"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 8"
                         HeightRequest="50"
                         Padding="10,0">
                     <Picker x:Name="TransportPicker"
                             Title="Seleccione el Vehículo"
-                            TextColor="#ffffff"
+                            TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
                             TitleColor="{StaticResource MutedText}"
                             BackgroundColor="Transparent"
                             VerticalOptions="Center" />
@@ -90,9 +90,9 @@
             <!-- Tare Per Bag Entry -->
             <Grid ColumnDefinitions="*, Auto" ColumnSpacing="15" Margin="0,5,0,0">
                 <VerticalStackLayout Grid.Column="0" Spacing="5">
-                    <Label Text="Tara por Saco (Kg)" TextColor="{StaticResource BrandOrange}" FontAttributes="Bold" />
-                    <Border BackgroundColor="{StaticResource CardBg}"
-                            Stroke="{StaticResource BorderBlue}"
+                    <Label Text="Tara por Saco (Kg)" TextColor="{AppThemeBinding Light={StaticResource AcgLinkLight}, Dark={StaticResource AcgLinkDark}}" FontFamily="InterBold" />
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
+                            Stroke="{AppThemeBinding Light={StaticResource AcgControlBorderLight}, Dark={StaticResource AcgControlBorderDark}}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 8"
                             HeightRequest="50"
@@ -101,24 +101,24 @@
                                Text="0.5"
                                Keyboard="Numeric"
                                TextChanged="OnTareChanged"
-                               TextColor="#ffffff"
+                               TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
                                BackgroundColor="Transparent"
                                VerticalOptions="Center" />
                     </Border>
                 </VerticalStackLayout>
                 
                 <VerticalStackLayout Grid.Column="1" Spacing="5" WidthRequest="150">
-                    <Label Text="N° de Saco Actual" TextColor="{StaticResource BrandOrange}" FontAttributes="Bold" />
-                    <Border BackgroundColor="{StaticResource CardBg}"
-                            Stroke="{StaticResource BorderBlue}"
+                    <Label Text="N° de Saco Actual" TextColor="{AppThemeBinding Light={StaticResource AcgLinkLight}, Dark={StaticResource AcgLinkDark}}" FontFamily="InterBold" />
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
+                            Stroke="{AppThemeBinding Light={StaticResource AcgControlBorderLight}, Dark={StaticResource AcgControlBorderDark}}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 8"
                             HeightRequest="50"
                             Padding="10,0">
                         <Label x:Name="NextBagLabel"
                                Text="Saco N° 1"
-                               TextColor="#ffffff"
-                               FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
+                               FontFamily="InterBold"
                                FontSize="16"
                                HorizontalOptions="Center"
                                VerticalOptions="Center" />
@@ -127,24 +127,24 @@
             </Grid>
 
             <!-- Bag weight entry -->
-            <Border BackgroundColor="{StaticResource CardBg}"
-                    Stroke="{StaticResource BrandOrange}"
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
+                    Stroke="{AppThemeBinding Light={StaticResource AcgControlBorderLight}, Dark={StaticResource AcgControlBorderDark}}"
                     StrokeThickness="1.5"
                     StrokeShape="RoundRectangle 8"
                     Padding="15"
                     Margin="0,10,0,10">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="PESAR SACO (INGRESAR KG)"
-                           TextColor="{StaticResource BrandOrange}"
-                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource AcgLinkLight}, Dark={StaticResource AcgLinkDark}}"
+                           FontFamily="InterBold"
                            FontSize="12" />
                     
                     <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
                         <Entry x:Name="WeightEntry"
                                Placeholder="Ej. 52.3"
                                Keyboard="Numeric"
-                               TextColor="#ffffff"
-                               PlaceholderColor="{StaticResource MutedText}"
+                               TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
+                               PlaceholderColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}"
                                FontSize="22"
                                FontAttributes="Bold"
                                HeightRequest="60"
@@ -152,9 +152,9 @@
                         
                         <Button Text="AÑADIR"
                                 Clicked="OnAddBagClicked"
-                                BackgroundColor="{StaticResource BrandOrange}"
-                                TextColor="#ffffff"
-                                FontAttributes="Bold"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource AcgActionLight}, Dark={StaticResource AcgActionDark}}"
+                                TextColor="{AppThemeBinding Light={StaticResource AcgOnActionLight}, Dark={StaticResource AcgOnActionDark}}"
+                                FontFamily="InterBold"
                                 FontSize="16"
                                 WidthRequest="120"
                                 HeightRequest="60"
@@ -164,8 +164,8 @@
             </Border>
 
             <!-- Added Bags List -->
-            <Label Text="Detalle de Sacos Pesados" TextColor="#ffffff" FontAttributes="Bold" FontSize="15" />
-            <Border Stroke="{StaticResource BorderBlue}"
+            <Label Text="Detalle de Sacos Pesados" TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}" FontFamily="InterBold" FontSize="15" />
+            <Border Stroke="{AppThemeBinding Light={StaticResource AcgControlBorderLight}, Dark={StaticResource AcgControlBorderDark}}"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 8"
                     Padding="1">
@@ -177,22 +177,22 @@
                             <Grid ColumnDefinitions="Auto, *, Auto" Padding="10,5" ColumnSpacing="15">
                                 <Label Grid.Column="0"
                                        Text="{Binding BagNumber, StringFormat='Saco {0}'}"
-                                       TextColor="{StaticResource MutedText}"
+                                       TextColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}"
                                        VerticalOptions="Center" />
                                 <Label Grid.Column="1"
                                        Text="{Binding Weight, StringFormat='{0:N2} Kg'}"
-                                       TextColor="#ffffff"
-                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
+                                       FontFamily="InterBold"
                                        VerticalOptions="Center" />
                                 <Button Grid.Column="2"
                                         Text="Eliminar"
                                         Clicked="OnDeleteBagClicked"
                                         CommandParameter="{Binding}"
                                         BackgroundColor="Transparent"
-                                        TextColor="{StaticResource DangerRed}"
-                                        BorderColor="{StaticResource DangerRed}"
+                                        TextColor="{AppThemeBinding Light={StaticResource AcgErrorLight}, Dark={StaticResource AcgErrorDark}}"
+                                        BorderColor="{AppThemeBinding Light={StaticResource AcgErrorLight}, Dark={StaticResource AcgErrorDark}}"
                                         BorderWidth="1.5"
-                                        HeightRequest="32"
+                                        HeightRequest="48"
                                         Padding="10,0"
                                         FontSize="11" />
                             </Grid>
@@ -202,34 +202,34 @@
             </Border>
 
             <!-- Summary Totals Card -->
-            <Border BackgroundColor="{StaticResource CardBg}"
-                    Stroke="{StaticResource BrandGreen}"
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
+                    Stroke="{AppThemeBinding Light={StaticResource AcgBorderLight}, Dark={StaticResource AcgBorderDark}}"
                     StrokeThickness="2"
                     StrokeShape="RoundRectangle 12"
                     Padding="20"
                     Margin="0,10,0,10">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="RESUMEN TOTAL"
-                           TextColor="{StaticResource BrandGreen}"
-                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource AcgSuccessLight}, Dark={StaticResource AcgSuccessDark}}"
+                           FontFamily="InterBold"
                            FontSize="12" />
                     
                     <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,*">
-                        <Label Grid.Row="0" Grid.Column="0" Text="Sacos Totales:" TextColor="{StaticResource MutedText}" FontSize="14" />
-                        <Label x:Name="TotalBagsLabel" Grid.Row="0" Grid.Column="1" Text="0" TextColor="#ffffff" FontAttributes="Bold" FontSize="14" HorizontalOptions="End" />
+                        <Label Grid.Row="0" Grid.Column="0" Text="Sacos Totales:" TextColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}" FontSize="14" />
+                        <Label x:Name="TotalBagsLabel" Grid.Row="0" Grid.Column="1" Text="0" TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}" FontFamily="InterBold" FontSize="14" HorizontalOptions="End" />
 
-                        <Label Grid.Row="1" Grid.Column="0" Text="Peso Bruto:" TextColor="{StaticResource MutedText}" FontSize="14" />
-                        <Label x:Name="GrossWeightLabel" Grid.Row="1" Grid.Column="1" Text="0.00 Kg" TextColor="#ffffff" FontAttributes="Bold" FontSize="14" HorizontalOptions="End" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="Peso Bruto:" TextColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}" FontSize="14" />
+                        <Label x:Name="GrossWeightLabel" Grid.Row="1" Grid.Column="1" Text="0.00 Kg" TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}" FontFamily="InterBold" FontSize="14" HorizontalOptions="End" />
 
-                        <Label Grid.Row="2" Grid.Column="0" Text="Tara Total:" TextColor="{StaticResource MutedText}" FontSize="14" />
-                        <Label x:Name="TotalTareLabel" Grid.Row="2" Grid.Column="1" Text="0.00 Kg" TextColor="{StaticResource DangerRed}" FontAttributes="Bold" FontSize="14" HorizontalOptions="End" />
+                        <Label Grid.Row="2" Grid.Column="0" Text="Tara Total:" TextColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}" FontSize="14" />
+                        <Label x:Name="TotalTareLabel" Grid.Row="2" Grid.Column="1" Text="0.00 Kg" TextColor="{AppThemeBinding Light={StaticResource AcgWarningLight}, Dark={StaticResource AcgWarningDark}}" FontFamily="InterBold" FontSize="14" HorizontalOptions="End" />
                     </Grid>
                     
-                    <BoxView HeightRequest="1" Color="{StaticResource BrandGreen}" Margin="0,5" />
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource AcgBorderLight}, Dark={StaticResource AcgBorderDark}}" Margin="0,5" />
                     
                     <Grid ColumnDefinitions="*,*">
-                        <Label Text="PESO NETO:" TextColor="{StaticResource BrandGreen}" FontAttributes="Bold" FontSize="18" VerticalOptions="Center" />
-                        <Label x:Name="NetWeightLabel" Text="0.00 Kg" TextColor="{StaticResource BrandGreen}" FontAttributes="Bold" FontSize="24" HorizontalOptions="End" VerticalOptions="Center" />
+                        <Label Text="PESO NETO:" TextColor="{AppThemeBinding Light={StaticResource AcgSuccessLight}, Dark={StaticResource AcgSuccessDark}}" FontFamily="InterBold" FontSize="18" VerticalOptions="Center" />
+                        <Label x:Name="NetWeightLabel" Text="0.00 Kg" TextColor="{AppThemeBinding Light={StaticResource AcgSuccessLight}, Dark={StaticResource AcgSuccessDark}}" FontFamily="InterBold" FontSize="24" HorizontalOptions="End" VerticalOptions="Center" />
                     </Grid>
                 </VerticalStackLayout>
             </Border>
@@ -237,9 +237,9 @@
             <!-- Continue to Signature -->
             <Button Text="CAPTURAR FIRMA Y GUARDAR"
                     Clicked="OnContinueToSignatureClicked"
-                    BackgroundColor="{StaticResource BrandOrange}"
-                    TextColor="#ffffff"
-                    FontAttributes="Bold"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource AcgActionLight}, Dark={StaticResource AcgActionDark}}"
+                    TextColor="{AppThemeBinding Light={StaticResource AcgOnActionLight}, Dark={StaticResource AcgOnActionDark}}"
+                    FontFamily="InterBold"
                     FontSize="18"
                     HeightRequest="60"
                     CornerRadius="10"

@@ -1,0 +1,61 @@
+/* AcopiGO UI v0.1 — arte A2 v1.0 permanece inalterado. */
+:root {
+  --acg-brand-orange: #EF781F;
+  --acg-brand-navy: #0D4867;
+  --acg-brand-crop: #659A56;
+  --acg-brand-slogan: #426746;
+  --acg-brand-leaf-light: #82B575;
+  --acg-brand-sage: #A0B69D;
+  --acg-bg: #F3F5F1;
+  --acg-surface: #FFFFFF;
+  --acg-surface-alt: #E9EFEB;
+  --acg-text: #173744;
+  --acg-text-secondary: #49616B;
+  --acg-border: #DCE5E0;
+  --acg-control-border: #788F87;
+  --acg-action: #B94A06;
+  --acg-action-hover: #973B05;
+  --acg-on-action: #FFFFFF;
+  --acg-link: #0D4867;
+  --acg-nav: #143747;
+  --acg-nav-text: #ECF4F1;
+  --acg-nav-active: #254B5C;
+  --acg-success: #286B3D;
+  --acg-success-bg: #E7F3E9;
+  --acg-warning: #84420B;
+  --acg-warning-bg: #FFF1DF;
+  --acg-error: #A72C32;
+  --acg-error-bg: #FDEBED;
+  --acg-info: #0D4867;
+  --acg-info-bg: #E3F0F6;
+  --acg-focus: #0D4867;
+  --acg-font-title: Montserrat, sans-serif;
+  --acg-font-body: Inter, sans-serif;
+  --acg-radius: 10px;
+  --acg-touch: 48px;
+}
+[data-theme="dark"] {
+  --acg-bg: #101F28;
+  --acg-surface: #17313D;
+  --acg-surface-alt: #203D49;
+  --acg-text: #F6FAF8;
+  --acg-text-secondary: #BED1D2;
+  --acg-border: #34515B;
+  --acg-control-border: #78979C;
+  --acg-action: #EF781F;
+  --acg-action-hover: #FFA75E;
+  --acg-on-action: #182C36;
+  --acg-link: #9BD9EE;
+  --acg-nav: #102B39;
+  --acg-nav-text: #E7F0EF;
+  --acg-nav-active: #275264;
+  --acg-success: #A0D4AE;
+  --acg-success-bg: #24483B;
+  --acg-warning: #FFD4A1;
+  --acg-warning-bg: #50371F;
+  --acg-error: #FFC0BB;
+  --acg-error-bg: #562C31;
+  --acg-info: #B3DFEF;
+  --acg-info-bg: #254758;
+  --acg-focus: #B3DFEF;
+}

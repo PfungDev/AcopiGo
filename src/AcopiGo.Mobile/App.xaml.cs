@@ -9,6 +9,7 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+        UserAppTheme = AppTheme.Light;
         
         // Start directly with LoginPage inside NavigationPage for simple stacks
         MainPage = new NavigationPage(new Views.LoginPage());

@@ -3,83 +3,85 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AcopiGo.Mobile.Views.LoginPage"
              Title="Iniciar Sesión"
-             BackgroundColor="{StaticResource DarkBg}"
+             BackgroundColor="{AppThemeBinding Light={StaticResource AcgBgLight}, Dark={StaticResource AcgBgDark}}"
              NavigationPage.HasNavigationBar="False">
 
     <ScrollView>
-        <VerticalStackLayout Spacing="25"
-                             Padding="30,50,30,30"
+        <VerticalStackLayout Spacing="18"
+                             Padding="24,32,24,24"
+                             MaximumWidthRequest="560"
+                             HorizontalOptions="Center"
                              VerticalOptions="Center">
 
+            <Button Text="Cambiar tema" Clicked="OnToggleThemeClicked" HorizontalOptions="End" BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}" TextColor="{AppThemeBinding Light={StaticResource AcgLinkLight}, Dark={StaticResource AcgLinkDark}}" BorderColor="{AppThemeBinding Light={StaticResource AcgControlBorderLight}, Dark={StaticResource AcgControlBorderDark}}" BorderWidth="1" HeightRequest="48" CornerRadius="8" />
+
             <!-- Logo -->
-            <Image Source="logo.png"
-                   HeightRequest="75"
+            <Image Source="{AppThemeBinding Light=acg_logo_light.png, Dark=acg_logo_dark.png}"
+                   HeightRequest="92"
                    Aspect="AspectFit"
                    HorizontalOptions="Center"
                    Margin="0,0,0,10" />
 
-            <Label Text="AcopiGO Móvil"
-                   TextColor="#ffffff"
-                   FontSize="28"
-                   FontAttributes="Bold"
+            <Label Text="Iniciar sesión"
+                   TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
+                   FontSize="24"
+                   FontFamily="MontserratBold"
                    HorizontalOptions="Center" />
 
             <Label Text="Terminal de Acopio de Campo"
-                   TextColor="{StaticResource MutedText}"
+                   TextColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}"
                    FontSize="16"
                    HorizontalOptions="Center"
-                   Margin="0,-15,0,20" />
+                   Margin="0,0,0,8" />
 
             <!-- Server IP Configuration -->
             <VerticalStackLayout Spacing="8">
                 <Label Text="Dirección IP o URL del Servidor"
-                       TextColor="{StaticResource BrandOrange}"
-                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource AcgLinkLight}, Dark={StaticResource AcgLinkDark}}"
+                       FontFamily="InterBold"
                        FontSize="14" />
                 <Entry x:Name="ServerEntry"
                        Text="localhost"
                        Placeholder="Ej. 192.168.1.100 o localhost"
-                       TextColor="#ffffff"
-                       PlaceholderColor="{StaticResource MutedText}"
-                       BackgroundColor="{StaticResource CardBg}"
-                       HeightRequest="50" />
+                       TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
+                       PlaceholderColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}"
+                       BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
+                       HeightRequest="56" />
             </VerticalStackLayout>
 
             <!-- Username -->
             <VerticalStackLayout Spacing="8">
                 <Label Text="Usuario / Correo"
-                       TextColor="{StaticResource BrandOrange}"
-                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource AcgLinkLight}, Dark={StaticResource AcgLinkDark}}"
+                       FontFamily="InterBold"
                        FontSize="14" />
                 <Entry x:Name="UsernameEntry"
-                       Text="supervisor@norte.com"
                        Placeholder="Ej. supervisor@correo.com"
-                       TextColor="#ffffff"
-                       PlaceholderColor="{StaticResource MutedText}"
-                       BackgroundColor="{StaticResource CardBg}"
+                       TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
+                       PlaceholderColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}"
+                       BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
                        Keyboard="Email"
-                       HeightRequest="50" />
+                       HeightRequest="56" />
             </VerticalStackLayout>
 
             <!-- Password -->
             <VerticalStackLayout Spacing="8">
                 <Label Text="Contraseña"
-                       TextColor="{StaticResource BrandOrange}"
-                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource AcgLinkLight}, Dark={StaticResource AcgLinkDark}}"
+                       FontFamily="InterBold"
                        FontSize="14" />
                 <Entry x:Name="PasswordEntry"
-                       Text="Supervisor123!"
                        Placeholder="••••••••"
                        IsPassword="True"
-                       TextColor="#ffffff"
-                       PlaceholderColor="{StaticResource MutedText}"
-                       BackgroundColor="{StaticResource CardBg}"
-                       HeightRequest="50" />
+                       TextColor="{AppThemeBinding Light={StaticResource AcgTextLight}, Dark={StaticResource AcgTextDark}}"
+                       PlaceholderColor="{AppThemeBinding Light={StaticResource AcgTextSecondaryLight}, Dark={StaticResource AcgTextSecondaryDark}}"
+                       BackgroundColor="{AppThemeBinding Light={StaticResource AcgSurfaceLight}, Dark={StaticResource AcgSurfaceDark}}"
+                       HeightRequest="56" />
             </VerticalStackLayout>
 
             <!-- Error Label -->
             <Label x:Name="ErrorLabel"
-                   TextColor="{StaticResource DangerRed}"
+                   TextColor="{AppThemeBinding Light={StaticResource AcgErrorLight}, Dark={StaticResource AcgErrorDark}}"
                    FontSize="14"
                    HorizontalOptions="Center"
                    IsVisible="False"
@@ -88,9 +90,9 @@
             <!-- Submit Button -->
             <Button Text="INGRESAR"
                     Clicked="OnLoginClicked"
-                    BackgroundColor="{StaticResource BrandOrange}"
-                    TextColor="#ffffff"
-                    FontAttributes="Bold"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource AcgActionLight}, Dark={StaticResource AcgActionDark}}"
+                    TextColor="{AppThemeBinding Light={StaticResource AcgOnActionLight}, Dark={StaticResource AcgOnActionDark}}"
+                    FontFamily="InterBold"
                     FontSize="16"
                     HeightRequest="55"
                     CornerRadius="10"
@@ -99,7 +101,7 @@
             <ActivityIndicator x:Name="LoadingIndicator"
                                IsRunning="False"
                                IsVisible="False"
-                               Color="{StaticResource BrandOrange}"
+                               Color="{AppThemeBinding Light={StaticResource AcgActionLight}, Dark={StaticResource AcgActionDark}}"
                                HorizontalOptions="Center" />
 
         </VerticalStackLayout>

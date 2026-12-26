@@ -1,23 +1,24 @@
 @inject ApiService Api
 @inject NavigationManager Navigation
 
-<div class="sidebar-header" style="justify-content: center; height: 80px; padding: 0 10px;">
-    <img src="logo.png" alt="AcopiGO Logo" style="max-height: 55px; max-width: 100%; object-fit: contain;" />
+<div class="sidebar-header">
+    <img class="brand-nav" src="images/acg-logo-compact.svg" alt="AcopiGO" />
+    <button type="button" class="nav-toggle" aria-controls="acg-menu" aria-expanded="@(_menuOpen ? "true" : "false")" @onclick="ToggleMenu">Menú</button>
 </div>
 
-<div class="sidebar-menu">
+<nav id="acg-menu" aria-label="Navegación principal" class="sidebar-menu @(_menuOpen ? "mobile-open" : "")">
     @if (Api.Role == "SuperAdmin")
     {
         <NavLink class="menu-item" href="tenants" Match="NavLinkMatch.All">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-            <span>Tenants (SaaS)</span>
+            <span>Organizaciones (SaaS)</span>
         </NavLink>
     }
     else if (Api.Role == "TenantAdmin")
     {
         <NavLink class="menu-item" href="" Match="NavLinkMatch.All">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
-            <span>Dashboard</span>
+            <span>Panel de control</span>
         </NavLink>
 
         <NavLink class="menu-item" href="farmers">
@@ -45,10 +46,15 @@
             <span>Trazabilidad</span>
         </NavLink>
     }
-</div>
+</nav>
 
 <div class="sidebar-footer">
     <div style="font-size: 0.75rem; color: var(--text-muted); text-align: center;">
         AcopiGO v1.0.0
     </div>
 </div>
+
+@code {
+    private bool _menuOpen;
+    private void ToggleMenu() => _menuOpen = !_menuOpen;
+}

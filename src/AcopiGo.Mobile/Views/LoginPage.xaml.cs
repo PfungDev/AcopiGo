@@ -58,4 +58,9 @@ namespace AcopiGo.Mobile.Views
             }
         }
     }
+    private void OnToggleThemeClicked(object sender, EventArgs e)
+    {
+        if (Application.Current is { } app)
+            app.UserAppTheme = app.UserAppTheme == AppTheme.Dark ? AppTheme.Light : AppTheme.Dark;
+    }
 }
